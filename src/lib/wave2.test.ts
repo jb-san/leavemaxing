@@ -142,6 +142,7 @@ describe("wave 2 locales", () => {
     ).toEqual([
       { lang: "fr-BE", url: fr },
       { lang: "nl-BE", url: nl },
+      { lang: "en", url: en },
       { lang: "x-default", url: en },
     ]);
     expect(
@@ -154,6 +155,7 @@ describe("wave 2 locales", () => {
     ).toEqual([
       { lang: "nl-BE", url: nl },
       { lang: "fr-BE", url: fr },
+      { lang: "en", url: en },
       { lang: "x-default", url: en },
     ]);
     expect(siblingLocaleAlternates("fr-FR", 2027, "https://leavemaxxing.com", all)).toEqual([]);

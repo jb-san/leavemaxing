@@ -188,13 +188,8 @@ const h1 = title;
 const canonicalPath = `/${localeParam}/${page}/${regionSlug}/`;
 const canonicalUrl = new URL(canonicalPath, SITE.url).href;
 
-// No English regional URLs exist yet, so x-default is the English country-year page.
-const hreflangs = regionalPageAlternates(
-  locale.code,
-  canonicalUrl,
-  null,
-  `${SITE.url}/${locale.country.toLowerCase()}/${year}/`,
-);
+// No English regional URLs exist yet.
+const hreflangs = regionalPageAlternates(locale.code, canonicalUrl, null);
 
 const homeLabel = locale.translations.home ?? countryLabel;
 const jsonLd = pageJsonLd({
