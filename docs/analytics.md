@@ -28,7 +28,7 @@ names, exact dates, plan titles, or other personal data. Country and region valu
 | `plan_save` | Save a plan in this browser. The name is not sent | `country`, `year`, `locale`, `days`, `page` |
 | `language_change` | Language switcher | `locale` (page language), `page`, `to` (chosen language) |
 | `outbound_click` | A link to another site. Host only, not the full URL | `host`, `page`, `locale` |
-| `affiliate_click` | A Flights, Stays, Things to do, Car rental or compact "Plan this break" link (`kind` is where it goes) under a suggested break, or a partner search inside a travel guide (`page: "guides"`; see [affiliate.md](affiliate.md) and [guides.md](guides.md)). Sent instead of `outbound_click`, never both. `days` here is the break's length, not the leave budget | `partner` (`kiwi`, `aviasales`, `booking`, `getyourguide`, `economybookings`), `kind` (`flights`, `stays`, `things`, `cars`), `country`, `days`, `page`, `locale` |
+| `affiliate_click` | The booking CTA in the 2027 plan summary, a Flights, Stays, Things to do, Car rental or compact "Plan this break" link (`kind` is where it goes) under a suggested break, or a partner search inside a travel guide (`page: "guides"`; see [affiliate.md](affiliate.md) and [guides.md](guides.md)). Sent instead of `outbound_click`, never both. `days` here is the break's length, not the leave budget | `partner` (`kiwi`, `aviasales`, `booking`, `getyourguide`, `economybookings`), `kind` (`flights`, `stays`, `things`, `cars`), `country`, `days`, `page`, `locale`, `placement` (`hero` for the summary CTA, `row` for full and compact break rows, omitted for guides) |
 | `together_create` | A Together group is created | none |
 | `together_join` | Someone joins a Together group | none |
 
@@ -39,3 +39,8 @@ card include that card's `country`.
 Declarative events come from `data-track="name"` plus `data-track-*` attributes on any element, picked up by
 one delegated click listener (`bindAnalytics`). A link with `data-track` sends only that event, not
 `outbound_click`. Whole-number attribute values (`data-track-days="9"`) are sent as numbers.
+
+To measure outbound affiliate clicks per session, divide the count of `affiliate_click` events by
+the number of planner sessions for the same set of 2027 URLs and date interval. Use `placement`
+to see how much of that activity comes from the summary CTA and the break rows. Filter by
+`partner` when counting only the live affiliate programs.

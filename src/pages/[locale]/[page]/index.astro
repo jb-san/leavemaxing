@@ -225,7 +225,7 @@ const jsonLd = pageJsonLd({
   </SeasonalIntro>
 
   <!-- Interactive Planner -->
-  <Planner client:afterpaint {...plannerProps(settings, locale.code)} mode="page" years={[year]} localizeRegions />
+  <Planner client:afterpaint {...plannerProps(settings, locale.code)} mode="page" showTravelBooking={year === 2027} years={[year]} localizeRegions />
 
   <div class="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
     <!-- Main content -->

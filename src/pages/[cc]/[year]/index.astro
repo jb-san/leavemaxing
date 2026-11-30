@@ -123,7 +123,7 @@ const jsonLd = pageJsonLd({
     )
   }
 
-  <Planner client:afterpaint {...plannerProps(settings)} mode="page" years={meta.years} />
+  <Planner client:afterpaint {...plannerProps(settings)} mode="page" showTravelBooking={year === 2027} years={meta.years} />
 
   <div class="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
     <HolidayList file={file} />

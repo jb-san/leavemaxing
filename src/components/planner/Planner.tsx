@@ -12,6 +12,7 @@ import {
 } from "react";
 import { countries, countryByCode, meta, placeName } from "~/data";
 import { I18nProvider, type PlannerMessages, useI18n } from "~/i18n/context";
+import { featuredTrip } from "~/lib/affiliate";
 import { pageKind, track, type UsageContext, usageProps } from "~/lib/analytics";
 import {
   type DayNum,
@@ -62,6 +63,8 @@ export interface PlannerProps {
   years: number[];
   /** Show German region names on localized pages. English pages keep the source names. */
   localizeRegions?: boolean;
+  /** Promote booking in the 2027 bridge-day plan summary. */
+  showTravelBooking?: boolean;
   /** UI locale, for example `de-DE`. English pages omit it. */
   locale?: string;
   /** The locale's planner strings. Required with `locale`. */
@@ -436,6 +439,8 @@ function PlannerApp(props: PlannerProps) {
           yearLabel={yearLabel}
           range={range}
           today={today}
+          country={settings.country}
+          trip={props.showTravelBooking ? featuredTrip(settings.country, result.plan.breaks, today) : null}
           loading={loading && !loadError}
           onShare={() => {
             track("share_open", usageProps(usage()));

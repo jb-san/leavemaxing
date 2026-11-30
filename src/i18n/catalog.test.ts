@@ -49,6 +49,14 @@ describe("translation catalogs", () => {
       }
     }
   });
+
+  it("translates both travel booking actions in every non-English catalog", () => {
+    for (const [code, { planner }] of Object.entries(catalogs)) {
+      if (code === "en") continue;
+      expect(planner.tripSearchFlights, code).not.toBe(en.planner.tripSearchFlights);
+      expect(planner.tripSearchCars, code).not.toBe(en.planner.tripSearchCars);
+    }
+  });
 });
 
 describe("home and ranking hreflang", () => {

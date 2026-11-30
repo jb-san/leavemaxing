@@ -166,6 +166,8 @@ export const esES: Copy = {
     tripTitle: "Tu descanso de {days}, {range}",
     tripPlan: "Planifica este descanso",
     tripStays: "Alojamiento",
+    tripSearchFlights: "Buscar vuelos",
+    tripSearchCars: "Buscar coche de alquiler",
     tripFlights: "Vuelos",
     tripThings: "Actividades",
     tripCars: "Alquiler de coche",

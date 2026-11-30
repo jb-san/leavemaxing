@@ -170,6 +170,8 @@ export const nbNO: Copy = {
     tripTitle: "Friperioden din på {days}, {range}",
     tripPlan: "Planlegg denne friperioden",
     tripStays: "Overnatting",
+    tripSearchFlights: "Søk etter flyreiser",
+    tripSearchCars: "Finn leiebil",
     tripFlights: "Fly",
     tripThings: "Opplevelser",
     tripCars: "Leiebil",

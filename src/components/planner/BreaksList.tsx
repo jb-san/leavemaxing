@@ -6,6 +6,7 @@ import { track, type UsageContext, usageProps } from "~/lib/analytics";
 import type { DayNum } from "~/lib/dates";
 import { googleCalendarUrl } from "~/lib/ics";
 import type { Plan } from "~/lib/planner/types";
+import { TripLink } from "./TripLink";
 import { cx } from "./ui";
 
 export function BreaksList({ plan, today, usage }: { plan: Plan; today: DayNum; usage: UsageContext }) {
@@ -106,7 +107,7 @@ export function BreaksList({ plan, today, usage }: { plan: Plan; today: DayNum; 
               {links.length > 0 &&
                 (compact[i] && links[0] ? (
                   <div className="mt-2 text-xs sm:pl-[68px]">
-                    <TripLink
+                    <RowTripLink
                       link={links[0]}
                       label={p.tripPlan}
                       start={b.start}
@@ -120,7 +121,7 @@ export function BreaksList({ plan, today, usage }: { plan: Plan; today: DayNum; 
                       {i18n.text(p.tripTitle, { n: b.length, days: i18n.count(b.length, p.day), range })}
                     </span>
                     {links.map((t) => (
-                      <TripLink
+                      <RowTripLink
                         key={t.kind}
                         link={t}
                         label={tripLabel[t.kind]}
@@ -140,7 +141,7 @@ export function BreaksList({ plan, today, usage }: { plan: Plan; today: DayNum; 
 }
 
 /** One partner link. `aria-describedby` points at the break's dates (the row heading, or the card's range). */
-function TripLink({
+function RowTripLink({
   link,
   label,
   start,
@@ -154,24 +155,19 @@ function TripLink({
   country: string;
 }) {
   return (
-    <a
-      href={link.href}
-      target="_blank"
-      rel="sponsored nofollow noopener"
-      aria-describedby={`trip-${start}`}
-      data-track="affiliate_click"
-      data-track-partner={link.partner}
-      data-track-kind={link.kind}
-      data-track-country={country}
-      data-track-days={days}
+    <TripLink
+      link={link}
+      label={label}
+      describedBy={`trip-${start}`}
+      country={country}
+      days={days}
+      placement="row"
       className={cx(
         "inline-block rounded-full border px-3 py-1.5 font-bold",
         link.kind === "flights"
           ? "border-lime bg-lime text-lime-ink hover:brightness-105"
           : "border-line bg-card-2 hover:border-lime-strong",
       )}
-    >
-      {label}
-    </a>
+    />
   );
 }

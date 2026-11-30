@@ -168,6 +168,8 @@ export const nlNL: Copy = {
     tripTitle: "Jouw vrije periode van {days}, {range}",
     tripPlan: "Plan deze vrije periode",
     tripStays: "Verblijf",
+    tripSearchFlights: "Zoek vluchten",
+    tripSearchCars: "Vind een huurauto",
     tripFlights: "Vluchten",
     tripThings: "Activiteiten",
     tripCars: "Huurauto",

@@ -7,6 +7,7 @@
  * Everything here is pure: no DOM, no fetches, no Date objects in local time.
  */
 import { type DayNum, parts } from "./dates";
+import type { Break } from "./planner/types";
 
 /** Travelpayouts marker (partner ID). PUBLIC_TP_MARKER at build time overrides it; empty turns tracking off. */
 export const TP_MARKER: string = (
@@ -31,7 +32,7 @@ export interface PartnerConfig {
 }
 
 /**
- * Program status (24 Nov 2026). Link formats were checked against Travelpayouts' help centre; see
+ * Link formats were checked against Travelpayouts' own documentation; see
  * docs/affiliate.md. TODO for every `program: ""`: the tp.media program ID (`p`) isn't published, so
  * confirm it in the dashboard (Links > Create link, the long link shows `p=`) before filling it in.
  */
@@ -40,9 +41,7 @@ export const PARTNERS: Record<Partner, PartnerConfig> = {
   kiwi: { enabled: true, program: "" },
   // Connected. Aviasales' own `?marker=` parameter.
   aviasales: { enabled: true, program: "" },
-  // Connected (car rental). Travelpayouts only turns Economybookings links into affiliate links in
-  // the dashboard generator, with no documented programmatic format, so links stay plain.
-  // TODO: fill in the program ID to wrap them via tp.media.
+  // Connected. Travelpayouts' public EconomyBookings link generator uses c10.travelpayouts.com.
   economybookings: { enabled: true, program: "" },
   // Pending approval.
   booking: { enabled: false, program: "" },
@@ -52,6 +51,7 @@ export const PARTNERS: Record<Partner, PartnerConfig> = {
 
 /** Travelpayouts' Kiwi.com custom-link promo, from the "Kiwi.com affiliate links" help article. */
 export const KIWI_PROMO_ID = "3791";
+export const ECONOMYBOOKINGS_PROMO_ID = "2018";
 
 /**
  * Which partner the Flights button uses. Kiwi.com searches from the country's origin to "anywhere"
@@ -202,7 +202,7 @@ export interface AffiliateOptions {
 /**
  * Add affiliate tracking to a partner URL, in order of preference:
  * 1. a Travelpayouts tp.media redirect, when the partner has a program ID;
- * 2. the partner's documented format: Kiwi.com's c111 custom link, Aviasales' `marker` parameter;
+ * 2. the partner's published custom link or Aviasales' `marker` parameter;
  * 3. otherwise the URL unchanged.
  * Disabled partners and an empty marker always get the URL unchanged.
  */
@@ -214,8 +214,9 @@ export function affiliateUrl(url: string, partner: Partner, options: AffiliateOp
     const project = trs ? `&trs=${encodeURIComponent(trs)}` : "";
     return `https://tp.media/r?marker=${encodeURIComponent(marker)}${project}&p=${encodeURIComponent(config.program)}&u=${encodeURIComponent(url)}`;
   }
-  if (partner === "kiwi") {
-    return `https://c111.travelpayouts.com/click?shmarker=${encodeURIComponent(marker)}&promo_id=${KIWI_PROMO_ID}&source_type=customlink&type=click&custom_url=${encodeURIComponent(url)}`;
+  if (partner === "kiwi" || partner === "economybookings") {
+    const [host, promo] = partner === "kiwi" ? ["c111", KIWI_PROMO_ID] : ["c10", ECONOMYBOOKINGS_PROMO_ID];
+    return `https://${host}.travelpayouts.com/click?shmarker=${encodeURIComponent(marker)}&promo_id=${promo}&source_type=customlink&type=click&custom_url=${encodeURIComponent(url)}`;
   }
   if (partner === "aviasales") {
     const link = new URL(url);
@@ -272,6 +273,30 @@ export function tripLinks(
   // Only real cities: a country name isn't a pickup location.
   if (dest) add("cars", "economybookings", economyBookingsUrl(dest.city));
   return links;
+}
+
+export interface FeaturedTrip {
+  break: Break;
+  link: TripLink;
+}
+
+/** Use the next unstarted break from the planner's chronological list. */
+export function featuredTrip(country: string, breaks: readonly Break[], today: DayNum): FeaturedTrip | null {
+  const next = breaks.find((b) => b.start >= today);
+  if (!next) return null;
+
+  const links = tripLinks(country, next.start, next.end, { today });
+  const flight = links.find((link) => link.kind === "flights" && PARTNERS[link.partner].enabled);
+  if (flight) return { break: next, link: flight };
+  if (!PARTNERS.economybookings.enabled) return null;
+
+  // Travelers without a configured pickup city can enter their own at EconomyBookings.
+  const car = links.find((link) => link.kind === "cars") ?? {
+    kind: "cars",
+    partner: "economybookings",
+    href: affiliateUrl("https://www.economybookings.com/en", "economybookings"),
+  };
+  return { break: next, link: car };
 }
 
 /**

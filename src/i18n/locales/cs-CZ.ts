@@ -165,6 +165,8 @@ export const csCZ: Copy = {
     tripTitle: "Tvoje volno: {days}, {range}",
     tripPlan: "Naplánovat toto volno",
     tripStays: "Ubytování",
+    tripSearchFlights: "Vyhledat letenky",
+    tripSearchCars: "Najít auto k pronájmu",
     tripFlights: "Letenky",
     tripThings: "Zážitky",
     tripCars: "Půjčení auta",

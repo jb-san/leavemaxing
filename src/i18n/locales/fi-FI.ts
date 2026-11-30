@@ -167,6 +167,8 @@ export const fiFI: Copy = {
     tripTitle: "{n} päivän vapaasi, {range}",
     tripPlan: "Suunnittele tämä vapaa",
     tripStays: "Majoitus",
+    tripSearchFlights: "Etsi lentoja",
+    tripSearchCars: "Etsi vuokra-auto",
     tripFlights: "Lennot",
     tripThings: "Tekemistä",
     tripCars: "Vuokra-auto",

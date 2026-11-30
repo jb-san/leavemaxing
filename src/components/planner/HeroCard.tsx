@@ -2,9 +2,11 @@ import { Bookmark, CalendarPlus, Share2, TriangleAlert, Users } from "lucide-rea
 import { Mascot, moodFor } from "~/components/Mascot";
 import { useI18n } from "~/i18n/context";
 import { translateWarning } from "~/i18n/warnings";
+import type { FeaturedTrip } from "~/lib/affiliate";
 import type { DayNum } from "~/lib/dates";
 import { parts } from "~/lib/dates";
 import type { Plan } from "~/lib/planner/types";
+import { TripLink } from "./TripLink";
 import { cx, Tick } from "./ui";
 
 function splitCount(template: string): { before: string; after: string } {
@@ -19,6 +21,8 @@ export function HeroCard({
   yearLabel,
   range,
   today,
+  country,
+  trip,
   loading,
   onShare,
   onExport,
@@ -30,6 +34,8 @@ export function HeroCard({
   yearLabel: string;
   range: { start: DayNum; end: DayNum };
   today: DayNum;
+  country: string;
+  trip: FeaturedTrip | null;
   loading: boolean;
   onShare: () => void;
   onExport: () => void;
@@ -98,6 +104,28 @@ export function HeroCard({
             {quip(i18n, stats.multiplier, stats.leaveUsed)}
           </p>
         </div>
+
+        {trip && (
+          <div className="flex flex-col items-start gap-1.5">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <TripLink
+                link={trip.link}
+                label={trip.link.kind === "flights" ? p.tripSearchFlights : p.tripSearchCars}
+                describedBy={trip.link.kind === "flights" ? "featured-trip-dates" : undefined}
+                country={country}
+                days={trip.break.length}
+                placement="hero"
+                className="btn btn-primary min-h-11"
+              />
+              {trip.link.kind === "flights" && (
+                <span id="featured-trip-dates" className="text-sm font-semibold text-hero-ink">
+                  {i18n.formatRange(trip.break.start, trip.break.end)}
+                </span>
+              )}
+            </div>
+            <p className="text-xs text-hero-muted">{p.tripDisclosure}</p>
+          </div>
+        )}
 
         <BudgetDots used={stats.leaveUsed} budget={budget} />
         <YearStrip plan={plan} range={range} today={today} />

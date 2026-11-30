@@ -167,6 +167,8 @@ export const en: Copy = {
     tripTitle: "Your {n}-day break, {range}",
     tripPlan: "Plan this break",
     tripStays: "Stays",
+    tripSearchFlights: "Search flights",
+    tripSearchCars: "Find a rental car",
     tripFlights: "Flights",
     tripThings: "Things to do",
     tripCars: "Car rental",
