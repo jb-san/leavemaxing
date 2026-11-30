@@ -168,6 +168,8 @@ export const deDE: Copy = {
     tripTitle: "Deine Auszeit: {days}, {range}",
     tripPlan: "Diese Auszeit planen",
     tripStays: "Unterkünfte",
+    tripSearchFlights: "Flüge suchen",
+    tripSearchCars: "Mietwagen finden",
     tripFlights: "Flüge",
     tripThings: "Aktivitäten",
     tripCars: "Mietwagen",

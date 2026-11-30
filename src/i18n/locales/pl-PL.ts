@@ -167,6 +167,8 @@ export const plPL: Copy = {
     tripTitle: "Twoje wolne: {days}, {range}",
     tripPlan: "Zaplanuj to wolne",
     tripStays: "Noclegi",
+    tripSearchFlights: "Szukaj lotów",
+    tripSearchCars: "Znajdź auto do wynajęcia",
     tripFlights: "Loty",
     tripThings: "Atrakcje",
     tripCars: "Wynajem auta",

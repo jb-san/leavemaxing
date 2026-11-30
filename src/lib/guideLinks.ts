@@ -122,7 +122,7 @@ export function hasPartnerLinks(markdown: string): boolean {
 const escapeAttr = (value: string) =>
   value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
-/** Opening tag for a partner link, with the planner row's attributes (TripLink in BreaksList.tsx). */
+/** Opening tag for a partner link, with the planner's shared tracking properties. */
 export function partnerOpenTag(link: TripLink, parsed: ParsedGuideLink, country: string): string {
   const attrs: Array<[string, string]> = [
     ["href", link.href],

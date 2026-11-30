@@ -165,6 +165,8 @@ export const itIT: Copy = {
     tripTitle: "Il tuo riposo di {days}, {range}",
     tripPlan: "Organizza questo riposo",
     tripStays: "Alloggi",
+    tripSearchFlights: "Cerca voli",
+    tripSearchCars: "Trova un’auto a noleggio",
     tripFlights: "Voli",
     tripThings: "Attività",
     tripCars: "Noleggio auto",

@@ -168,6 +168,8 @@ export const frFR: Copy = {
     tripTitle: "Votre repos de {days}, {range}",
     tripPlan: "Organiser ce repos",
     tripStays: "Hébergement",
+    tripSearchFlights: "Rechercher des vols",
+    tripSearchCars: "Trouver une voiture de location",
     tripFlights: "Vols",
     tripThings: "Activités",
     tripCars: "Location de voiture",

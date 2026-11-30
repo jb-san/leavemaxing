@@ -65,6 +65,12 @@ single **Plan this break** pill (`planner.tripPlan`) to the row's first link, Fl
 same `affiliate_click` tracking. A year has 15 or more breaks, and full rows on all of them made the list a noticeable
 part of the page's first layout and hydration on phones.
 
+The 2027 country, localized and regional plan summaries also feature one booking button with a
+nearby disclosure. It uses the next break that hasn't started, pre-fills its dates for flights, and
+offers a rental car search when flights are unavailable. The rental search pre-fills the pickup
+city when configured and lets the visitor choose dates. This CTA is server-rendered and follows
+the active plan after hydration.
+
 All configuration lives in [`src/lib/affiliate.ts`](../src/lib/affiliate.ts). Its functions are pure and
 covered by `src/lib/affiliate.test.ts`.
 
@@ -75,6 +81,7 @@ covered by `src/lib/affiliate.test.ts`.
 | Marker (partner id) | `811075` | `TP_MARKER`. `PUBLIC_TP_MARKER` at build time overrides it; set it to an empty string to send only plain links |
 | Project (`trs`) | `606096` | `TP_TRS`, used on tp.media links |
 | Kiwi.com custom-link promo | `3791` | `KIWI_PROMO_ID` |
+| EconomyBookings custom-link promo | `2018` | `ECONOMYBOOKINGS_PROMO_ID` |
 
 ### Partners
 
@@ -87,20 +94,19 @@ plain URLs (the button stays). Flip it to `true` when a program is approved.
 | Flights (alternative) | Aviasales | Connected | `true` | `?marker=811075` on the search URL |
 | Stays | Booking.com | Pending approval | `false` | Plain link |
 | Things to do | GetYourGuide | Locked | `false` | Plain link |
-| Car rental | Economybookings | Connected | `true` | Plain link until a program ID is set (see below) |
+| Car rental | Economybookings | Connected | `true` | Travelpayouts custom link (`c10.travelpayouts.com`) |
 
 How a link is made affiliate (`affiliateUrl`), for an enabled partner with a non-empty marker:
 
 1. If `PARTNERS[partner].program` is set: `https://tp.media/r?marker=811075&trs=606096&p={program}&u={encodeURIComponent(url)}`.
-2. Otherwise the partner's own documented format: Kiwi.com's custom link, or Aviasales' `marker` parameter.
+2. Otherwise the partner's published format: a Kiwi.com or EconomyBookings custom link, or Aviasales' `marker` parameter.
 3. Otherwise the plain URL.
 
 **Program IDs (TODO).** All `program` values are empty. Travelpayouts doesn't publish the tp.media `p` values
 in its help centre; `p=4114` shows up only in third-party code, and Aviasales' program page id is a
 different number. Confirm each in the dashboard (Links > Create link: the long generated link shows `p=`)
-before filling one in. Economybookings in particular has no programmatic format: Travelpayouts' article
-says links must go through the dashboard generator, so its links stay plain until its program ID is set.
-The Drive script may still convert plain links to connected programs on the page.
+before filling one in. The EconomyBookings custom link uses the format published by the link tool on
+[Travelpayouts’ EconomyBookings program page](https://www.travelpayouts.com/en/offers/economybookings-affiliate-program/).
 
 ### Link formats
 
@@ -112,7 +118,7 @@ Example: Sweden, break 31 Dec 2026 – 10 Jan 2027 (11 days).
 | Flights (Aviasales) | `https://www.aviasales.com/search/{ORIGIN}{DDMM}{DEST}{DDMM}1?marker={marker}` (1 adult) | `https://www.aviasales.com/search/STO3112BCN10011?marker=811075` |
 | Stays (Booking.com) | `https://www.booking.com/searchresults.html?ss={city}&checkin={first}&checkout={checkout}&group_adults=2&no_rooms=1&group_children=0` | `…?ss=Stockholm&checkin=2026-12-31&checkout=2027-01-10&…` |
 | Things to do (GetYourGuide) | `https://www.getyourguide.com/s/?q={city}&date_from={first}&date_to={last}` | `…?q=Stockholm&date_from=2026-12-31&date_to=2027-01-10` |
-| Car rental (Economybookings) | `https://www.economybookings.com/en?idpick={city}` (no documented date parameters) | `https://www.economybookings.com/en?idpick=Stockholm` |
+| Car rental (Economybookings) | `https://c10.travelpayouts.com/click?shmarker={marker}&promo_id=2018&source_type=customlink&type=click&custom_url={encoded economybookings url}` (no documented date parameters) | `https://www.economybookings.com/en?idpick=Stockholm` |
 
 Sources: Travelpayouts help centre articles "Kiwi.com affiliate links" (360010109719), "Aviasales affiliate
 links" (5711895629714) and "Links from Economybookings" (360007365071). The site returns 403 to scripts,
@@ -144,12 +150,14 @@ Only Kiwi.com `/deep` links are credited by Travelpayouts; other Kiwi.com pages 
 
 Regions (for example German states) use their country's entry. Countries not in the map use the
 country's English name for Stays and Things to do, which both partners can search, and get no Flights or
-Car rental button. Without any name at all, the row is not shown.
+Car rental button in the row. The summary CTA offers a rental search with the pickup field open.
+Without any name at all, the row is not shown.
 
 ### Links and analytics
 
 Links have `target="_blank"` and `rel="sponsored nofollow noopener"`. Clicks send `affiliate_click`
-(`partner`, `kind`, `country`, `days` = break length, plus `page`, `locale`) through the delegated
+(`partner`, `kind`, `country`, `days` = break length, `page`, `locale`, and `placement` = `hero` or
+`row` on planner pages) through the delegated
 `data-track` listener in `src/lib/analytics.ts`; they don't also send `outbound_click`. Nothing is
 loaded from partner hosts until someone clicks. See [analytics.md](analytics.md).
 

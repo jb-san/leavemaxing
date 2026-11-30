@@ -170,6 +170,8 @@ export interface Copy {
     /** Compact link on later breaks, which goes to the first partner (Flights when there is one). */
     tripPlan: string;
     tripStays: string;
+    tripSearchFlights: string;
+    tripSearchCars: string;
     tripFlights: string;
     tripThings: string;
     tripCars: string;

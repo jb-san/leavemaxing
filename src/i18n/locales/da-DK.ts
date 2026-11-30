@@ -166,6 +166,8 @@ export const daDK: Copy = {
     tripTitle: "Din pause på {days}, {range}",
     tripPlan: "Planlæg denne pause",
     tripStays: "Overnatning",
+    tripSearchFlights: "Søg efter fly",
+    tripSearchCars: "Find en lejebil",
     tripFlights: "Fly",
     tripThings: "Oplevelser",
     tripCars: "Lejebil",

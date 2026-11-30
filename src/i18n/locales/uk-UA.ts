@@ -166,6 +166,8 @@ export const ukUA: Copy = {
     tripTitle: "Твоя перерва: {days}, {range}",
     tripPlan: "Сплануй цю перерву",
     tripStays: "Житло",
+    tripSearchFlights: "Знайти авіаквитки",
+    tripSearchCars: "Знайти авто напрокат",
     tripFlights: "Авіаквитки",
     tripThings: "Враження",
     tripCars: "Оренда авто",

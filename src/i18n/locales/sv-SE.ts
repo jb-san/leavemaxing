@@ -165,6 +165,8 @@ export const svSE: Copy = {
     tripTitle: "Din ledighet på {days}, {range}",
     tripPlan: "Planera ledigheten",
     tripStays: "Boende",
+    tripSearchFlights: "Sök flyg",
+    tripSearchCars: "Hitta hyrbil",
     tripFlights: "Flyg",
     tripThings: "Upplevelser",
     tripCars: "Hyrbil",

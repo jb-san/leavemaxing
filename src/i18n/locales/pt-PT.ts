@@ -166,6 +166,8 @@ export const ptPT: Copy = {
     tripTitle: "O teu descanso de {days}, {range}",
     tripPlan: "Planeia este descanso",
     tripStays: "Alojamento",
+    tripSearchFlights: "Pesquisar voos",
+    tripSearchCars: "Encontrar um carro para alugar",
     tripFlights: "Voos",
     tripThings: "Atividades",
     tripCars: "Aluguer de carro",
