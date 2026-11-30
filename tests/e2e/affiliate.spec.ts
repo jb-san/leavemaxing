@@ -234,6 +234,21 @@ test("Ukraine offers marked rental instead of flights in the summary", async ({ 
   await expect(hero).toHaveAttribute("href", /idpick%3DLviv$/);
 });
 
+test("a country without a configured pickup city gets an open rental search on its 2027 plan", async ({
+  request,
+}) => {
+  const response = await request.get("/al/2027/");
+  expect(response.ok()).toBe(true);
+  const html = await response.text();
+  expect(html).toMatch(
+    /<a href="https:\/\/c10\.travelpayouts\.com\/click\?shmarker=811075[^"]*custom_url=https%3A%2F%2Fwww\.economybookings\.com%2Fen"[^>]*data-track-placement="hero"[^>]*>Find a rental car<\/a>/,
+  );
+
+  const nextYear = await request.get("/al/2028/");
+  expect(nextYear.ok()).toBe(true);
+  expect(await nextYear.text()).not.toContain('data-track-placement="hero"');
+});
+
 test("the summary updates to the next future break after the original departure", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2027-01-01T10:00:00"));
   await page.goto("/se/2027/");
