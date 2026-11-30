@@ -150,6 +150,7 @@ describe("Ukrainian locale", () => {
     const localized = "https://leavemaxxing.com/uk-ua/dovhi-vykhidni-2027/";
     expect(localizedPageAlternates("uk-UA", localized, english)).toEqual([
       { lang: "uk-UA", url: localized },
+      { lang: "en", url: english },
       { lang: "x-default", url: english },
     ]);
     expect(englishCountryAlternates([{ code: "uk-UA", url: localized }], english)).toEqual([

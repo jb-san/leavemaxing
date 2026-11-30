@@ -4,8 +4,8 @@ export interface HreflangLink {
 }
 
 /**
- * Alternates for a localized national or landing page:
- * a self-reference with the full locale code, and x-default on the English country-year page.
+ * Alternates for a localized national or landing page and its siblings.
+ * The English country-year page must link back and is both `en` and x-default.
  */
 export function localizedPageAlternates(
   localeCode: string,
@@ -16,6 +16,7 @@ export function localizedPageAlternates(
   return [
     { lang: localeCode, url: selfUrl },
     ...siblings.map((item) => ({ lang: item.code, url: item.url })),
+    { lang: "en", url: englishUrl },
     { lang: "x-default", url: englishUrl },
   ];
 }
@@ -58,11 +59,6 @@ export function englishCountryAlternates(
 }
 
 /**
- * Regional pages pair with an English regional URL when one exists
- * (locale code, `en`, and x-default on the English page).
- * Otherwise they only self-reference and point x-default at the English country-year page.
- */
-/**
  * Alternates for a translated shell (home, ranking, about, contact).
  * Every language version lists the same set. `en` and `x-default` point at the English URL.
  */
@@ -77,11 +73,11 @@ export function shellAlternates(pages: Array<{ lang: string; url: string }>): Hr
   ];
 }
 
+/** Regional pages emit alternates only when they have an English regional counterpart. */
 export function regionalPageAlternates(
   localeCode: string,
   selfUrl: string,
   englishRegionalUrl: string | null,
-  englishCountryUrl: string,
 ): HreflangLink[] {
   if (englishRegionalUrl) {
     return [
@@ -90,8 +86,5 @@ export function regionalPageAlternates(
       { lang: "x-default", url: englishRegionalUrl },
     ];
   }
-  return [
-    { lang: localeCode, url: selfUrl },
-    { lang: "x-default", url: englishCountryUrl },
-  ];
+  return [];
 }

@@ -37,10 +37,10 @@ const landings = [
   {
     path: "/de-de/brueckentage-2027/bayern/",
     h1: "Brückentage 2027 Bayern: alle Termine und Feiertage",
-    lang: "de-DE",
+    lang: null,
   },
-  { path: "/de-de/brueckentage-2027/thueringen/", h1: "Brückentage 2027 Thüringen", lang: "de-DE" },
-  { path: "/de-de/brueckentage-2027/hansestadt-bremen/", h1: "Brückentage 2027 Bremen", lang: "de-DE" },
+  { path: "/de-de/brueckentage-2027/thueringen/", h1: "Brückentage 2027 Thüringen", lang: null },
+  { path: "/de-de/brueckentage-2027/hansestadt-bremen/", h1: "Brückentage 2027 Bremen", lang: null },
   { path: "/de-at/fenstertage-2027/", h1: "Fenstertage 2027: alle Fenstertage in Österreich", lang: "de-AT" },
   {
     path: "/nl-nl/brugdagen-2027/",
@@ -66,7 +66,14 @@ test("2027 landing pages carry their H1, clean canonical and hreflang, computed 
     await expect(page.locator("h1")).toHaveText(await page.title());
     expect(await page.locator("h1").innerText()).not.toMatch(FLAG);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", url);
-    await expect(page.locator(`link[rel="alternate"][hreflang="${item.lang}"]`)).toHaveAttribute("href", url);
+    if (item.lang) {
+      await expect(page.locator(`link[rel="alternate"][hreflang="${item.lang}"]`)).toHaveAttribute(
+        "href",
+        url,
+      );
+    } else {
+      await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
+    }
     await expect(page.locator("[data-bridge-table] tbody tr").first()).toBeVisible();
   }
 

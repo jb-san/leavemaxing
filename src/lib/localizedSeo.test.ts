@@ -121,9 +121,10 @@ describe("hreflang locale codes", () => {
   const english = "https://leavemaxxing.com/de/2027/";
   const localized = "https://leavemaxxing.com/de-de/brueckentage-2027/";
 
-  it("uses full locale codes on localized pages and en plus x-default on the English page", () => {
+  it("includes the full locale code, en and x-default on both pages", () => {
     expect(localizedPageAlternates("de-DE", localized, english)).toEqual([
       { lang: "de-DE", url: localized },
+      { lang: "en", url: english },
       { lang: "x-default", url: english },
     ]);
     expect(
@@ -134,6 +135,7 @@ describe("hreflang locale codes", () => {
       ),
     ).toEqual([
       { lang: "de-AT", url: "https://leavemaxxing.com/de-at/fenstertage-2027/" },
+      { lang: "en", url: "https://leavemaxxing.com/at/2027/" },
       { lang: "x-default", url: "https://leavemaxxing.com/at/2027/" },
     ]);
     expect(
@@ -158,16 +160,16 @@ describe("hreflang locale codes", () => {
     expect(englishCountryAlternates([], english)).toEqual([]);
   });
 
+  const region = "https://leavemaxxing.com/de-ch/brueckentage-2027/zuerich/";
+
+  it("omits alternates for a regional page without an English regional URL", () => {
+    expect(regionalPageAlternates("de-CH", region, null)).toEqual([]);
+  });
+
   it("pairs a regional page with an English regional URL when one exists", () => {
-    const self = "https://leavemaxxing.com/de-ch/brueckentage-2027/zuerich/";
-    const country = "https://leavemaxxing.com/ch/2027/";
-    expect(regionalPageAlternates("de-CH", self, null, country)).toEqual([
-      { lang: "de-CH", url: self },
-      { lang: "x-default", url: country },
-    ]);
     const englishRegional = "https://leavemaxxing.com/ch/2027/zuerich/";
-    expect(regionalPageAlternates("de-CH", self, englishRegional, country)).toEqual([
-      { lang: "de-CH", url: self },
+    expect(regionalPageAlternates("de-CH", region, englishRegional)).toEqual([
+      { lang: "de-CH", url: region },
       { lang: "en", url: englishRegional },
       { lang: "x-default", url: englishRegional },
     ]);
