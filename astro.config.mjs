@@ -7,8 +7,7 @@ import afterPaintDirective from "./integrations/afterpaint.mjs";
 import { guideLastmod } from "./integrations/guide-dates.mjs";
 import llms from "./integrations/llms.mjs";
 import serviceWorker from "./integrations/service-worker.mjs";
-import { inSitemap, isSeasonalYearUrl } from "./src/data/sitemap-config.ts";
-import { BUILD_DATE } from "./src/lib/buildDate.ts";
+import { inSitemap } from "./src/data/sitemap-config.ts";
 
 export default defineConfig({
   site: "https://leavemaxxing.com",
@@ -20,7 +19,6 @@ export default defineConfig({
     sitemap({
       filter: inSitemap,
       serialize(item) {
-        if (isSeasonalYearUrl(item.url)) item.lastmod = BUILD_DATE;
         const guideDate = guideLastmod(item.url);
         if (guideDate) item.lastmod = guideDate;
         return item;
