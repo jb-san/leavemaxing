@@ -23,8 +23,9 @@ export function BreaksList({ plan, today, usage }: { plan: Plan; today: DayNum; 
     cars: p.tripCars,
   };
   // Only breaks that haven't started can still be booked.
+  const tripOptions = { fallbackCity, today, lang: i18n.code, subId: `row_${country.toLowerCase()}` };
   const trips = plan.breaks.map((b) =>
-    b.start >= today ? tripLinks(country, b.start, b.end, { fallbackCity, today }) : [],
+    b.start >= today ? tripLinks(country, b.start, b.end, tripOptions) : [],
   );
   const hasTrips = trips.some((links) => links.length > 0);
   // The next few bookable breaks get the full row; later ones a single "Plan this break" link (to

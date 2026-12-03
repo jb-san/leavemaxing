@@ -148,6 +148,31 @@ describe("partner URLs", () => {
       "https://www.aviasales.com/search/S%2FO0105BCN09051",
     );
   });
+
+  it.each([
+    ["sv-se", "sv"],
+    ["de-DE", "de"],
+    ["de-at", "de"],
+    ["de-ch", "de"],
+    ["nl", "nl"],
+    ["nb-NO", "no"],
+    ["no", "no"],
+    ["et", "ee"],
+    ["en-GB", "en"],
+    ["uk-UA", "en"],
+    [undefined, "en"],
+  ])("preselects an airport using the rental language for %s", (locale, lang) => {
+    expect(economyBookingsUrl("Stockholm", "ARN", locale)).toBe(
+      `https://www.economybookings.com/${lang}?idpickval=arn`,
+    );
+  });
+
+  it("uses the rental language for city and open searches too", () => {
+    expect(economyBookingsUrl("Lviv", undefined, "sv-SE")).toBe(
+      "https://www.economybookings.com/sv?idpick=Lviv",
+    );
+    expect(economyBookingsUrl(undefined, undefined, "de-DE")).toBe("https://www.economybookings.com/de");
+  });
 });
 
 describe("affiliateUrl", () => {
@@ -184,8 +209,10 @@ describe("affiliateUrl", () => {
 
   it("leaves every link plain without a marker", () => {
     const all = partners({ booking: { program: "111" } });
-    expect(affiliateUrl(aviasales, "aviasales", { marker: "", partners: all })).toBe(aviasales);
-    expect(affiliateUrl(booking, "booking", { marker: "", partners: all })).toBe(booking);
+    expect(affiliateUrl(aviasales, "aviasales", { marker: "", partners: all, subId: "row_se" })).toBe(
+      aviasales,
+    );
+    expect(affiliateUrl(booking, "booking", { marker: "", partners: all, subId: "row_se" })).toBe(booking);
   });
 
   it("leaves a disabled partner plain even with a program ID", () => {
@@ -194,7 +221,7 @@ describe("affiliateUrl", () => {
       booking: { enabled: false, program: "1" },
     });
     expect(affiliateUrl(aviasales, "aviasales", { partners: off })).toBe(aviasales);
-    expect(affiliateUrl(booking, "booking", { partners: off })).toBe(booking);
+    expect(affiliateUrl(booking, "booking", { partners: off, subId: "row_se" })).toBe(booking);
   });
 
   it("wraps an enabled partner with a program ID in a tp.media redirect", () => {
@@ -210,6 +237,33 @@ describe("affiliateUrl", () => {
     expect(affiliateUrl(`${aviasales}?currency=eur`, "aviasales", { marker: "42" })).toBe(
       `${aviasales}?currency=eur&marker=42`,
     );
+  });
+
+  it("appends the sanitized SubID to the marker in every tracking format", () => {
+    const subId = " __Guide--MAY  27/Å__ ";
+    const marker = "811075.guide_may_27";
+    const kiwi = kiwiUrl("STO", "anywhere", "2027-05-01", "2027-05-09");
+    const car = economyBookingsUrl("Stockholm", "ARN", "sv-SE");
+    const kiwiLink = new URL(affiliateUrl(kiwi, "kiwi", { subId }));
+    expect(kiwiLink.searchParams.get("shmarker")).toBe(marker);
+    expect(kiwiLink.searchParams.get("custom_url")).toBe(kiwi);
+    expect(new URL(affiliateUrl(car, "economybookings", { subId })).searchParams.get("shmarker")).toBe(
+      marker,
+    );
+    expect(affiliateUrl(aviasales, "aviasales", { subId })).toBe(`${aviasales}?marker=${marker}`);
+    const wrapped = affiliateUrl(booking, "booking", {
+      partners: partners({ booking: { program: "111" } }),
+      subId,
+    });
+    expect(new URL(wrapped).searchParams.get("marker")).toBe(marker);
+  });
+
+  it("limits the SubID to 64 characters and omits an empty suffix", () => {
+    const long = "A".repeat(80);
+    expect(affiliateUrl(aviasales, "aviasales", { subId: long })).toBe(
+      `${aviasales}?marker=811075.${"a".repeat(64)}`,
+    );
+    expect(affiliateUrl(aviasales, "aviasales", { subId: "_-!_" })).toBe(`${aviasales}?marker=811075`);
   });
 });
 
@@ -229,7 +283,7 @@ describe("tripLinks", () => {
       `https://c111.travelpayouts.com/click?shmarker=811075&promo_id=3791&source_type=customlink&type=click&custom_url=${encodeURIComponent("https://www.kiwi.com/deep?from=STO&to=anywhere&departure=2027-05-01&return=2027-05-09")}`,
       "https://www.booking.com/searchresults.html?ss=Stockholm&checkin=2027-05-01&checkout=2027-05-09&group_adults=2&no_rooms=1&group_children=0",
       "https://www.getyourguide.com/s/?q=Stockholm&date_from=2027-05-01&date_to=2027-05-09",
-      "https://c10.travelpayouts.com/click?shmarker=811075&promo_id=2018&source_type=customlink&type=click&custom_url=https%3A%2F%2Fwww.economybookings.com%2Fen%3Fidpick%3DStockholm",
+      "https://c10.travelpayouts.com/click?shmarker=811075&promo_id=2018&source_type=customlink&type=click&custom_url=https%3A%2F%2Fwww.economybookings.com%2Fen%3Fidpickval%3Darn",
     ]);
   });
 
@@ -299,6 +353,8 @@ describe("tripLinks", () => {
     }
     for (const [code, dest] of Object.entries(DESTINATIONS)) {
       if (dest.air) for (const iata of dest.air) expect(iata, code).toMatch(/^[A-Z]{3}$/);
+      if (code === "UA") expect(dest.carAirport).toBeUndefined();
+      else expect(dest.carAirport, code).toMatch(/^[A-Z]{3}$/);
     }
   });
 });
@@ -311,24 +367,27 @@ describe("featuredTrip", () => {
 
   it("reuses the next unstarted break's marked flight search", () => {
     const trip = featuredTrip("SE", [started, upcoming, later], today);
-    expect(trip).toEqual({ break: upcoming, link: tripLinks("SE", upcoming.start, upcoming.end)[0] });
-    expect(new URL(trip?.link.href ?? "").searchParams.get("shmarker")).toBe("811075");
+    expect(trip).toEqual({
+      break: upcoming,
+      link: tripLinks("SE", upcoming.start, upcoming.end, { subId: "hero_se" })[0],
+    });
+    expect(new URL(trip?.link.href ?? "").searchParams.get("shmarker")).toBe("811075.hero_se");
     expect(featuredTrip("SE", [started, upcoming], upcoming.start)?.break).toBe(upcoming);
   });
 
   it("falls back to a marked rental search for a country without flights", () => {
-    const trip = featuredTrip("UA", [upcoming], today);
+    const trip = featuredTrip("UA", [upcoming], today, "uk-UA");
     expect(trip?.link).toMatchObject({ kind: "cars", partner: "economybookings" });
     const redirect = new URL(trip?.link.href ?? "");
-    expect(redirect.searchParams.get("shmarker")).toBe("811075");
+    expect(redirect.searchParams.get("shmarker")).toBe("811075.hero_ua");
     expect(redirect.searchParams.get("custom_url")).toBe("https://www.economybookings.com/en?idpick=Lviv");
   });
 
   it("uses an open rental search for countries without a configured pickup city", () => {
-    const trip = featuredTrip("AL", [upcoming], today);
+    const trip = featuredTrip("AL", [upcoming], today, "sv-SE");
     expect(trip?.link).toMatchObject({ kind: "cars", partner: "economybookings" });
     expect(new URL(trip?.link.href ?? "").searchParams.get("custom_url")).toBe(
-      "https://www.economybookings.com/en",
+      "https://www.economybookings.com/sv",
     );
   });
 

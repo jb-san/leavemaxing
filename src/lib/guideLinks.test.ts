@@ -111,13 +111,13 @@ describe("renderGuideLinks", () => {
     '<p>Go. <a href="flights:STO/anywhere/2027-05-06/2027-05-09">Search flights</a> or <a href="stays:Leksand/2027-06-24/2027-06-27">hotels</a>, see <a href="/se/2027/">the planner</a>.</p>';
 
   it("adds the planner row's attributes and tracking", () => {
-    const out = renderGuideLinks(html, { country: "SE", today: "2026-11-25" });
+    const out = renderGuideLinks(html, { country: "SE", today: "2026-11-25", slug: "ascension-day-2027" });
     expect(out).toContain('rel="sponsored nofollow noopener"');
     expect(out).toContain('target="_blank"');
     expect(out).toContain(
       'data-track="affiliate_click" data-track-partner="kiwi" data-track-kind="flights" data-track-country="SE" data-track-days="4"',
     );
-    expect(out).toContain("shmarker=811075");
+    expect(out).toContain("shmarker=811075.guide_ascension_day_2027&amp;");
     expect(out).toContain(
       'data-track-partner="booking" data-track-kind="stays" data-track-country="SE" data-track-days="4"',
     );

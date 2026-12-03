@@ -40,7 +40,7 @@ const versions = all.filter((item) => item.translationKey === guide.translationK
 const switcher = Object.fromEntries(versions.map((item) => [item.locale, guidePath(item.locale, item.slug)]));
 const home = guide.locale === "en" ? "/" : `/${guide.locale.toLowerCase()}/`;
 const partnerLinks = hasPartnerLinks(entry.body ?? "");
-const html = renderGuideLinks(entry.rendered?.html ?? "", { country: guide.countries[0] });
+const html = renderGuideLinks(entry.rendered?.html ?? "", { country: guide.countries[0], slug: guide.slug });
 
 // Planner pages for the guide's countries and years, in the guide's language where one exists.
 const plannerLinks = guide.countries.flatMap((cc) => {

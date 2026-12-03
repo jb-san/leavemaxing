@@ -73,13 +73,15 @@ export const FLIGHT_WINDOW_DAYS = 330;
 
 /**
  * Where a break's links point for one country.
- * `city`: where Stays, Things to do and Car rental search (English name, free text).
+ * `city`: where Stays and Things to do search, also the Car rental fallback (English name).
  * `air`: IATA city codes `[origin, destination]`, e.g. `["STO", "BCN"]`. Kiwi.com flies from the
  * origin to anywhere; Aviasales from the origin to the destination. Without `air`, no Flights.
+ * `carAirport`: IATA airport code for the preselected Car rental pickup.
  */
 export interface Destination {
   city: string;
   air?: readonly [string, string];
+  carAirport?: string;
 }
 
 /**
@@ -88,44 +90,44 @@ export interface Destination {
  * partners search countries too) and get no Flights or Car rental button.
  */
 export const DESTINATIONS: Record<string, Destination> = {
-  AT: { city: "Vienna", air: ["VIE", "BCN"] },
-  AU: { city: "Sydney", air: ["SYD", "DPS"] },
-  BE: { city: "Brussels", air: ["BRU", "BCN"] },
-  BG: { city: "Sofia", air: ["SOF", "LON"] },
-  CA: { city: "Toronto", air: ["YTO", "LON"] },
-  CH: { city: "Zurich", air: ["ZRH", "LIS"] },
-  CY: { city: "Paphos", air: ["LCA", "ATH"] },
-  CZ: { city: "Prague", air: ["PRG", "BCN"] },
-  DE: { city: "Berlin", air: ["BER", "PMI"] },
-  DK: { city: "Copenhagen", air: ["CPH", "BCN"] },
-  EE: { city: "Tallinn", air: ["TLL", "BCN"] },
-  ES: { city: "Barcelona", air: ["MAD", "LON"] },
-  FI: { city: "Helsinki", air: ["HEL", "AGP"] },
-  FR: { city: "Paris", air: ["PAR", "LIS"] },
-  GB: { city: "London", air: ["LON", "BCN"] },
-  GR: { city: "Athens", air: ["ATH", "LON"] },
-  HR: { city: "Split", air: ["ZAG", "LON"] },
-  HU: { city: "Budapest", air: ["BUD", "LON"] },
-  IE: { city: "Dublin", air: ["DUB", "BCN"] },
-  IS: { city: "Reykjavik", air: ["REK", "LON"] },
-  IT: { city: "Rome", air: ["ROM", "LON"] },
-  JP: { city: "Tokyo", air: ["TYO", "SEL"] },
-  LT: { city: "Vilnius", air: ["VNO", "LON"] },
-  LU: { city: "Luxembourg", air: ["LUX", "LIS"] },
-  LV: { city: "Riga", air: ["RIX", "LON"] },
-  MT: { city: "Valletta", air: ["MLA", "LON"] },
-  NL: { city: "Amsterdam", air: ["AMS", "BCN"] },
-  NO: { city: "Oslo", air: ["OSL", "ALC"] },
-  NZ: { city: "Auckland", air: ["AKL", "SYD"] },
-  PL: { city: "Kraków", air: ["WAW", "LON"] },
-  PT: { city: "Lisbon", air: ["LIS", "PAR"] },
-  RO: { city: "Bucharest", air: ["BUH", "LON"] },
-  SE: { city: "Stockholm", air: ["STO", "BCN"] },
-  SI: { city: "Ljubljana", air: ["LJU", "LON"] },
-  SK: { city: "Bratislava", air: ["BTS", "LON"] },
+  AT: { city: "Vienna", air: ["VIE", "BCN"], carAirport: "VIE" },
+  AU: { city: "Sydney", air: ["SYD", "DPS"], carAirport: "SYD" },
+  BE: { city: "Brussels", air: ["BRU", "BCN"], carAirport: "BRU" },
+  BG: { city: "Sofia", air: ["SOF", "LON"], carAirport: "SOF" },
+  CA: { city: "Toronto", air: ["YTO", "LON"], carAirport: "YYZ" },
+  CH: { city: "Zurich", air: ["ZRH", "LIS"], carAirport: "ZRH" },
+  CY: { city: "Paphos", air: ["LCA", "ATH"], carAirport: "PFO" },
+  CZ: { city: "Prague", air: ["PRG", "BCN"], carAirport: "PRG" },
+  DE: { city: "Berlin", air: ["BER", "PMI"], carAirport: "BER" },
+  DK: { city: "Copenhagen", air: ["CPH", "BCN"], carAirport: "CPH" },
+  EE: { city: "Tallinn", air: ["TLL", "BCN"], carAirport: "TLL" },
+  ES: { city: "Barcelona", air: ["MAD", "LON"], carAirport: "BCN" },
+  FI: { city: "Helsinki", air: ["HEL", "AGP"], carAirport: "HEL" },
+  FR: { city: "Paris", air: ["PAR", "LIS"], carAirport: "CDG" },
+  GB: { city: "London", air: ["LON", "BCN"], carAirport: "LHR" },
+  GR: { city: "Athens", air: ["ATH", "LON"], carAirport: "ATH" },
+  HR: { city: "Split", air: ["ZAG", "LON"], carAirport: "SPU" },
+  HU: { city: "Budapest", air: ["BUD", "LON"], carAirport: "BUD" },
+  IE: { city: "Dublin", air: ["DUB", "BCN"], carAirport: "DUB" },
+  IS: { city: "Reykjavik", air: ["REK", "LON"], carAirport: "KEF" },
+  IT: { city: "Rome", air: ["ROM", "LON"], carAirport: "FCO" },
+  JP: { city: "Tokyo", air: ["TYO", "SEL"], carAirport: "HND" },
+  LT: { city: "Vilnius", air: ["VNO", "LON"], carAirport: "VNO" },
+  LU: { city: "Luxembourg", air: ["LUX", "LIS"], carAirport: "LUX" },
+  LV: { city: "Riga", air: ["RIX", "LON"], carAirport: "RIX" },
+  MT: { city: "Valletta", air: ["MLA", "LON"], carAirport: "MLA" },
+  NL: { city: "Amsterdam", air: ["AMS", "BCN"], carAirport: "AMS" },
+  NO: { city: "Oslo", air: ["OSL", "ALC"], carAirport: "OSL" },
+  NZ: { city: "Auckland", air: ["AKL", "SYD"], carAirport: "AKL" },
+  PL: { city: "Kraków", air: ["WAW", "LON"], carAirport: "KRK" },
+  PT: { city: "Lisbon", air: ["LIS", "PAR"], carAirport: "LIS" },
+  RO: { city: "Bucharest", air: ["BUH", "LON"], carAirport: "OTP" },
+  SE: { city: "Stockholm", air: ["STO", "BCN"], carAirport: "ARN" },
+  SI: { city: "Ljubljana", air: ["LJU", "LON"], carAirport: "LJU" },
+  SK: { city: "Bratislava", air: ["BTS", "LON"], carAirport: "BTS" },
   // No civil flights from Ukraine while its airspace is closed, so no Flights button.
   UA: { city: "Lviv" },
-  US: { city: "New York", air: ["NYC", "LON"] },
+  US: { city: "New York", air: ["NYC", "LON"], carAirport: "JFK" },
 };
 
 /** `YYYY-MM-DD` from the UTC calendar parts, so the time zone never shifts the date. */
@@ -185,16 +187,25 @@ export function getYourGuideUrl(query: string, dateFrom: string, dateTo: string)
   return `https://www.getyourguide.com/s/?${q}`;
 }
 
-/**
- * Economybookings car search for a pickup city (Travelpayouts' documented `idpick` link). Its
- * search has no documented date parameters, so the visitor picks dates there.
- */
-export function economyBookingsUrl(city: string): string {
-  return `https://www.economybookings.com/en?${new URLSearchParams({ idpick: city })}`;
+const ECONOMYBOOKINGS_LANGUAGES = new Set(
+  "cs da de ee el en es fi fr id it ja ko lt lv ms nl no pl pt ro ru sr sv th tr zh".split(" "),
+);
+const ECONOMYBOOKINGS_LANGUAGE_ALIASES: Record<string, string> = { et: "ee", nb: "no" };
+
+/** Preselect a pickup airport, prefill a city, or open the form for the visitor to pick a location. */
+export function economyBookingsUrl(city?: string, airport?: string, lang?: string): string {
+  const language = lang?.toLowerCase().split("-")[0] ?? "en";
+  const mapped = ECONOMYBOOKINGS_LANGUAGE_ALIASES[language] ?? language;
+  const path = ECONOMYBOOKINGS_LANGUAGES.has(mapped) ? mapped : "en";
+  const url = `https://www.economybookings.com/${path}`;
+  if (airport) return `${url}?${new URLSearchParams({ idpickval: airport.toLowerCase() })}`;
+  if (city) return `${url}?${new URLSearchParams({ idpick: city })}`;
+  return url;
 }
 
 export interface AffiliateOptions {
   marker?: string;
+  subId?: string;
   trs?: string;
   partners?: Record<Partner, PartnerConfig>;
 }
@@ -210,17 +221,24 @@ export function affiliateUrl(url: string, partner: Partner, options: AffiliateOp
   const { marker = TP_MARKER, trs = TP_TRS, partners = PARTNERS } = options;
   const config = partners[partner];
   if (!marker || !config.enabled) return url;
+  const subId = options.subId
+    ?.toLowerCase()
+    .replace(/[^a-z0-9]+/g, "_")
+    .replace(/^_|_$/g, "")
+    .slice(0, 64)
+    .replace(/_$/, "");
+  const trackingMarker = subId ? `${marker}.${subId}` : marker;
   if (config.program) {
     const project = trs ? `&trs=${encodeURIComponent(trs)}` : "";
-    return `https://tp.media/r?marker=${encodeURIComponent(marker)}${project}&p=${encodeURIComponent(config.program)}&u=${encodeURIComponent(url)}`;
+    return `https://tp.media/r?marker=${encodeURIComponent(trackingMarker)}${project}&p=${encodeURIComponent(config.program)}&u=${encodeURIComponent(url)}`;
   }
   if (partner === "kiwi" || partner === "economybookings") {
     const [host, promo] = partner === "kiwi" ? ["c111", KIWI_PROMO_ID] : ["c10", ECONOMYBOOKINGS_PROMO_ID];
-    return `https://${host}.travelpayouts.com/click?shmarker=${encodeURIComponent(marker)}&promo_id=${promo}&source_type=customlink&type=click&custom_url=${encodeURIComponent(url)}`;
+    return `https://${host}.travelpayouts.com/click?shmarker=${encodeURIComponent(trackingMarker)}&promo_id=${promo}&source_type=customlink&type=click&custom_url=${encodeURIComponent(url)}`;
   }
   if (partner === "aviasales") {
     const link = new URL(url);
-    link.searchParams.set("marker", marker);
+    link.searchParams.set("marker", trackingMarker);
     return link.href;
   }
   return url;
@@ -235,6 +253,8 @@ export interface TripLink {
 export interface TripOptions extends AffiliateOptions {
   /** Used for Stays and Things to do when the country has no entry, usually the country's name. */
   fallbackCity?: string;
+  /** Planner UI locale, used for the rental search. */
+  lang?: string;
   flights?: "kiwi" | "aviasales";
   /** Today, to leave out Flights for breaks beyond FLIGHT_WINDOW_DAYS. Omit to always offer Flights. */
   today?: DayNum;
@@ -271,7 +291,7 @@ export function tripLinks(
     add("things", "getyourguide", getYourGuideUrl(city, dates.from, dates.to));
   }
   // Only real cities: a country name isn't a pickup location.
-  if (dest) add("cars", "economybookings", economyBookingsUrl(dest.city));
+  if (dest) add("cars", "economybookings", economyBookingsUrl(dest.city, dest.carAirport, options.lang));
   return links;
 }
 
@@ -281,11 +301,17 @@ export interface FeaturedTrip {
 }
 
 /** Use the next unstarted break from the planner's chronological list. */
-export function featuredTrip(country: string, breaks: readonly Break[], today: DayNum): FeaturedTrip | null {
+export function featuredTrip(
+  country: string,
+  breaks: readonly Break[],
+  today: DayNum,
+  lang?: string,
+): FeaturedTrip | null {
   const next = breaks.find((b) => b.start >= today);
   if (!next) return null;
 
-  const links = tripLinks(country, next.start, next.end, { today });
+  const options = { today, lang, subId: `hero_${country.toLowerCase()}` };
+  const links = tripLinks(country, next.start, next.end, options);
   const flight = links.find((link) => link.kind === "flights" && PARTNERS[link.partner].enabled);
   if (flight) return { break: next, link: flight };
   if (!PARTNERS.economybookings.enabled) return null;
@@ -294,7 +320,7 @@ export function featuredTrip(country: string, breaks: readonly Break[], today: D
   const car = links.find((link) => link.kind === "cars") ?? {
     kind: "cars",
     partner: "economybookings",
-    href: affiliateUrl("https://www.economybookings.com/en", "economybookings"),
+    href: affiliateUrl(economyBookingsUrl(undefined, undefined, lang), "economybookings", options),
   };
   return { break: next, link: car };
 }
