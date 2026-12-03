@@ -6,16 +6,16 @@ locale: en
 translationKey: cheap-flights-for-bridge-day-breaks
 category: planning-tips
 published: "2026-11-20"
-updated: "2026-11-20"
+updated: "2026-12-03"
 countries: ["SE", "DE"]
 years: [2027]
 ---
 
-The problem with bridge-day breaks is that they're the same for everyone. When Ascension falls on a Thursday, half the country takes Friday off and tries to fly on Wednesday evening, and airlines know it. You can't move the holiday, but you have more control over the price than it seems. This is what actually helps, in rough order of how much it usually saves.
+The problem with bridge-day breaks is that they're the same for everyone. Ascension Day always falls on a Thursday. If you take Friday off, compare Wednesday evening flights with Thursday departures. You can't move the holiday, but you have more control over the price than it seems. This is what actually helps, in rough order of how much it usually saves.
 
 ## 1. Change the shape of the break, not just the dates
 
-Most people search the obvious version of a break: leave on the evening before the holiday, return on the last evening. Those are exactly the flights that sell out first. A few alternatives that use the same number of leave days, or one more:
+A common option is to leave the evening before the holiday and return on the last evening. Compare it with flights at other times. A few alternatives that use the same number of leave days, or one more:
 
 - **Fly on the holiday itself.** Thursday morning instead of Wednesday evening at Ascension, Christmas Day instead of the 23rd, New Year's Day instead of the 30th. Holiday mornings are often among the cheapest departures of the whole period, because people want to be at home or already away.
 - **Come back a day early, or a day late.** Sunday evening is the peak return after almost every long weekend. Sunday morning, or Monday morning with one extra leave day, is often cheaper, and sometimes by enough to pay for that day.

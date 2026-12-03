@@ -1,19 +1,19 @@
 ---
 title: "Long weekends from Stockholm by train and ferry in 2027"
-description: "Sweden's 2027 long weekends are Easter, Ascension and Midsummer. Trips that need no flight: Gothenburg, Copenhagen and Oslo by train, Helsinki, Tallinn and Åland by overnight ferry, Gotland and the archipelago."
+description: "Three Swedish long weekends to travel in 2027: Easter, Ascension and Midsummer. Trips that need no flight: Gothenburg, Copenhagen and Oslo by train, Helsinki, Tallinn and Åland by overnight ferry, Gotland and the archipelago."
 ogTitle: "Stockholm long weekends by train & ferry"
 locale: en
 translationKey: long-weekends-from-stockholm-by-train-and-ferry-2027
 category: destinations
 published: "2026-11-25"
-updated: "2026-11-25"
+updated: "2026-12-03"
 countries: ["SE"]
 years: [2027]
 ---
 
 2027 isn't a generous year for Swedish long weekends. May Day (1 May) and All Saints' Day (6 November) fall on Saturdays, National Day (6 June) is a Sunday, and Christmas Day and Boxing Day 2027 are a Saturday and a Sunday. Sweden doesn't move holidays that land on a weekend, so those are simply lost.
 
-What remains are three good long weekends, plus whatever you build with leave. This guide covers trips from Stockholm for those weekends that don't need a flight: trains to the other Nordic capitals, overnight ferries across the Baltic, and the islands closer to home.
+Here are three weekends for trips from Stockholm in spring and early summer. You can make these trips without flying: trains to the other Nordic capitals, overnight ferries across the Baltic, and the islands closer to home.
 
 ## The 2027 long weekends
 
@@ -23,7 +23,7 @@ What remains are three good long weekends, plus whatever you build with leave. T
 | Ascension: Thu 6 – Sun 9 May | 4 | Fri 7 May (1) |
 | Midsummer: Fri 25 – Sun 27 June | 3 | none |
 
-Midsummer Eve isn't a public holiday by law, but nearly every workplace treats it as one. Each weekend can be stretched with a few leave days; the planner for [Sweden 2027](/se/2027/) shows how far your own allowance goes. We have separate guides for [Ascension](/guides/ascension-day-2027-bridge-day-trips/) and [Midsummer](/guides/midsummer-2027-sweden/).
+The Midsummer weekend in the table assumes you have Midsummer Eve off under your agreement or roster. The Swedish Annual Leave Act treats the eve like a Sunday when counting leave days. Each weekend can be stretched with a few leave days; the planner for [Sweden 2027](/se/2027/) shows how far your own allowance goes. We have separate guides for [Ascension](/guides/ascension-day-2027-bridge-day-trips/) and [Midsummer](/guides/midsummer-2027-sweden/).
 
 Travel times below are typical and change with timetables and engineering works, which are common on holiday weekends. Check them when you book.
 

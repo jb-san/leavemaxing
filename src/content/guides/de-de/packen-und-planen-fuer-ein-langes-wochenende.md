@@ -6,7 +6,7 @@ locale: de-DE
 translationKey: packing-and-planning-four-day-weekends
 category: planning-tips
 published: "2026-11-22"
-updated: "2026-11-22"
+updated: "2026-12-03"
 countries: ["DE"]
 years: [2027]
 ---
@@ -37,7 +37,7 @@ Bei einer kurzen Reise ist das größte Risiko nicht, zu viel zu zahlen, sondern
 
 1. **Hin- und Rückreise,** auch den Zug zum Flughafen, wenn du auf einen frühen angewiesen bist.
 2. **Die Unterkunft,** nah an dem, was du sehen willst. Bei einer kurzen Reise ist eine zentrale Lage mehr wert als ein schöneres Zimmer weiter draußen.
-3. **Zeitfenster-Tickets für die ein, zwei Sehenswürdigkeiten, die dir am wichtigsten sind.** Viele berühmte Orte in Europa verlangen inzwischen online gekaufte Tickets mit Zeitfenster, und an Feiertagswochenenden sind sie ausverkauft: das Anne-Frank-Haus in Amsterdam, die Sagrada Família in Barcelona, die Alhambra in Granada, das Abendmahl in Mailand oder die Vatikanischen Museen zum Beispiel.
+3. **Zeitfenster-Tickets für die ein, zwei Sehenswürdigkeiten, die dir am wichtigsten sind.** Viele berühmte Orte in Europa verlangen inzwischen online gekaufte Tickets mit Zeitfenster, und an Feiertagswochenenden können sie ausverkauft sein. Prüfe den Ticketverkauf für die Sagrada Família in Barcelona, die Alhambra in Granada, das Abendmahl in Mailand oder die Vatikanischen Museen zum Beispiel.
 4. **Ein Abendessen,** für den vollsten Abend, meist Samstag.
 
 Buch kein komplettes Programm. Bei vier Tagen lassen höchstens zwei feste Punkte am Tag Platz für das, was du unterwegs entdeckst.

@@ -6,7 +6,7 @@ locale: en
 translationKey: packing-and-planning-four-day-weekends
 category: planning-tips
 published: "2026-11-22"
-updated: "2026-11-22"
+updated: "2026-12-03"
 countries: ["SE", "DE"]
 years: [2027]
 ---
@@ -37,7 +37,7 @@ For a short trip, the main risk isn't paying too much, it's losing half a day to
 
 1. **Transport there and back,** including the train to the airport if you rely on an early one.
 2. **The accommodation,** close to where you'll spend your time. On a short trip, a central location is worth more than a nicer room further out.
-3. **Timed tickets for the one or two sights you care most about.** Many famous sights in Europe now require timed tickets bought online, and they sell out on holiday weekends: the Anne Frank House in Amsterdam, the Sagrada Família in Barcelona, the Alhambra in Granada, the Last Supper in Milan and the Vatican Museums, for example.
+3. **Timed tickets for the one or two sights you care most about.** Many famous sights in Europe now require timed tickets bought online, and they can sell out on holiday weekends. Check ticket arrangements for the Sagrada Família in Barcelona, the Alhambra in Granada, the Last Supper in Milan and the Vatican Museums, for example.
 4. **One dinner,** for the busiest evening, usually Saturday.
 
 Don't book a full itinerary. On four days, two fixed points a day at most leaves room for the things you discover.

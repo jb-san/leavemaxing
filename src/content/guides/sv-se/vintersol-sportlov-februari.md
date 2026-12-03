@@ -6,29 +6,28 @@ locale: sv-SE
 translationKey: winter-sun-february-week-off
 category: destinations
 published: "2026-11-20"
-updated: "2026-11-24"
+updated: "2026-12-03"
 countries: ["SE"]
 years: [2027]
 ---
 
-Februari har inga röda dagar, så en vecka i solen kostar en hel veckas semester: fem semesterdagar för nio lediga dagar, från en lördag till söndagen veckan efter. Därför lönar det sig att välja resmål med omsorg. Mycket som säljs som "vintersol" är milt snarare än varmt i februari, och skillnaden mellan 16 °C och 22 °C är skillnaden mellan en stadsresa i jacka och att ligga vid poolen.
+I februari infaller ingen namngiven svensk helgdag, så en vecka i solen kostar en hel veckas semester: fem semesterdagar för nio lediga dagar, från en lördag till söndagen veckan efter. Därför lönar det sig att välja resmål med omsorg. Mycket som säljs som "vintersol" är milt snarare än varmt i februari, och skillnaden mellan 16 °C och 22 °C är skillnaden mellan en stadsresa i jacka och att ligga vid poolen.
 
 Här får du realistiska förhållanden i februari, flygtider från Sverige och de lovveckor som styr priserna.
 
 ## Lovveckorna som styr priserna
 
-Sportlovet bestäms av varje kommun och är utspritt över veckorna 7 till 10. 2027 är det:
+Sportlovet ligger mellan vecka 7 och 10 beroende på kommun. De kommunala grundskolorna i de tre största städerna har följande lovdagar 2027.
 
-| Vecka | Datum |
-| --- | --- |
-| 7 | 15–21 februari |
-| 8 | 22–28 februari |
-| 9 | 1–7 mars |
-| 10 | 8–14 mars |
+| Kommun | Vecka | Lovdagar |
+| --- | --- | --- |
+| Göteborg | 7 | 15–19 februari |
+| Malmö | 8 | 22–26 februari |
+| Stockholm | 9 | 1–5 mars |
 
-Stockholm har oftast vecka 9, Göteborg vecka 7 och Malmö vecka 8, medan stora delar av Norrland har senare lov, men kommunerna ändrar ibland, så kolla vad som gäller hos dig. Charterresor till Kanarieöarna och flyg till Alperna är som dyrast den vecka då din region har lov och märkbart billigare veckan före eller efter. Har du inga skolbarn, undvik sportlovsveckan för närmaste storstad.
+Andra kommuner och fristående skolor kan ha andra datum. Kolla din skolas kalender. Om du kan resa utanför sportlovet, jämför flyg- och paketpriser med veckan före och efter.
 
-Kostnaden i semesterdagar är densamma vilken vecka du än väljer: fem dagar för en vecka från lördag till söndag. I planeraren för [klämdagar 2027](/sv-se/klamdagar-2027/) ser du vad samma dagar skulle kunna ge på andra håll under året.
+Kostnaden i semesterdagar är densamma vilken vecka du än väljer: fem semesterdagar för nio dagar ledigt, inklusive helgerna på båda sidor. I planeraren för [klämdagar 2027](/sv-se/klamdagar-2027/) ser du vad samma dagar skulle kunna ge på andra håll under året.
 
 ## Realistiska förhållanden i februari
 
@@ -87,11 +86,11 @@ Med bara nio dagar går en långresa, men den kostar dig större delen av två d
 
 1. **Välj veckan före resmålet.** Priserna rör sig mer med lovveckorna än med resmålet. Är du flexibel, jämför din sportlovsvecka med veckorna runt omkring.
 2. **Jämför charter med flyg plus hotell.** Till Kanarieöarna, Röda havet och Kap Verde är charterresor med avgång från regionala flygplatser ofta billigast, särskilt för barnfamiljer. Till Madeira, Malta och Cypern är det ofta smidigare att bygga resan själv.
-3. **Boka hemresan på söndagen om det går.** Då får du nio dagar för fem semesterdagar, och söndagsresor är ofta billigare än lördagsresor under sportlovsveckorna.
+3. **Boka hemresan på söndagen om det går.** Då får du nio dagar för fem semesterdagar, och du kan jämföra söndagens pris med lördagens innan du bokar.
 4. **Tänk på bagaget.** En solresa från ett kallt land betyder packning för två klimat. Ha vinterjackan på dig på planet och packa shortsen.
 
 ## Vårt förslag
 
 För värme med minst risk: södra Gran Canaria eller Teneriffa, en vecka som inte är din regions sportlovsvecka. För värme och hav: Röda havet. För vandring och mat till lägre pris: Madeira, Malta eller Cypern, med jacka.
 
-Fundera på att lägga till fler ledigheter under året också. Läs vår guide om [Kristi himmelfärd 2027](/sv-se/guides/kristi-himmelfard-2027-klamdag/), årets enda klämdag på våren, och om hur du hittar [billigare flyg till långhelgerna](/sv-se/guides/billiga-flyg-till-klamdagar/).
+Fundera på att lägga till fler ledigheter under året också. Läs vår guide om [Kristi himmelfärd 2027](/sv-se/guides/kristi-himmelfard-2027-klamdag/), då en semesterdag kan ge fyra dagar ledigt, och om hur du hittar [billigare flyg till långhelgerna](/sv-se/guides/billiga-flyg-till-klamdagar/).

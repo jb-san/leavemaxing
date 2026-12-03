@@ -6,12 +6,12 @@ locale: sv-SE
 translationKey: christmas-markets-december-long-weekend
 category: holiday-breaks
 published: "2026-11-18"
-updated: "2026-11-24"
+updated: "2026-12-03"
 countries: ["SE"]
 years: [2026, 2027]
 ---
 
-December har inga röda dagar före jul, så en resa till julmarknaderna kostar semesterdagar. Det goda är att den inte kostar många: en semesterdag på en fredag eller måndag ger en långhelg på tre dagar, och två ger fyra, vilket räcker gott för en stad och dess marknader. Här går vi igenom de klassiska marknaderna, när de brukar ha öppet och vilka helger du bör välja i december 2026.
+Jobbar du måndag till fredag och vill förlänga en adventshelg kan du ta semester på fredagen eller måndagen för tre dagar ledigt. Två semesterdagar ger en fyradagarshelg, vilket räcker gott för en stad och dess marknader. Här går vi igenom de klassiska marknaderna, när de brukar ha öppet och vilka helger du bör välja i december 2026.
 
 ## Adventshelgerna 2026
 
@@ -26,7 +26,7 @@ Juldagen 2026 är en fredag, så de fyra adventssöndagarna blir 29 november och
 
 Våra råd:
 
-- **Andra och tredje advent** är det bästa läget. Alla marknader har öppet, och trängseln är mindre än helgen närmast jul.
+- **Andra och tredje advent** är det bästa läget. Kolla vilka marknader som har öppet på dina datum.
 - **Åk torsdag till söndag, inte fredag till måndag.** Torsdagskvällarna på marknaderna är välbesökta av lokalbefolkningen men hanterbara; lördag eftermiddag och kväll är veckans mest trånga tid nästan överallt. Kommer du på torsdagen får du en lugn fredagsförmiddag.
 - **Undvik öppningshelgen på de mest kända marknaderna** om du inte gillar trängsel. Öppningsceremonierna är ett spektakel men drar störst publik.
 
@@ -44,7 +44,7 @@ Inför nästa år: 2027 är juldagen en lördag, så adventssöndagarna blir 28 
 
 Datumen nedan är vad marknaderna brukar göra; var och en publicerar sina egna datum för året, så kolla innan du bokar.
 
-**Nürnberg (Christkindlesmarkt).** Den mest berömda av alla, på stora torget. Den öppnar traditionellt fredagen före första advent med Christkinds prolog från kyrkans balkong, vilket 2026 blir fredag 27 november, och håller öppet till julafton. Pröva Nürnberger Rostbratwurst (tre små korvar i ett bröd), Lebkuchen och de små plommonfigurerna Zwetschgenmännle. Staden blir full på helgerna; boka hotell tidigt, eller bo i grannstäderna Fürth eller Erlangen, en kort tågresa bort.
+**Nürnberg (Christkindlesmarkt).** Den mest berömda av alla, på stora torget. Marknaden brukar öppna fredagen före första advent och hålla öppet till julafton. Kolla årets öppettider innan du bokar. Pröva Nürnberger Rostbratwurst (tre små korvar i ett bröd), Lebkuchen och de små plommonfigurerna Zwetschgenmännle. Staden blir full på helgerna; boka hotell tidigt, eller bo i grannstäderna Fürth eller Erlangen, en kort tågresa bort.
 
 **Dresden (Striezelmarkt).** En av Tysklands äldsta julmarknader, som hölls första gången på 1400-talet, på Altmarkt. Dresden är en marknadsstad: det finns flera andra marknader i gamla stan, bland annat en medeltida i Stallhof. Pröva Dresdner Christstollen. Den brukar ha öppet från slutet av november till julafton.
 
@@ -54,7 +54,7 @@ Datumen nedan är vad marknaderna brukar göra; var och en publicerar sina egna 
 
 ## Övriga Europa
 
-**Wien.** Den största marknaden ligger framför rådhuset (Rathausplatz), och de vid Spittelberg, Karlsplatz och Schönbrunn är mindre och lugnare. Wiens marknader öppnar ofta redan i mitten av november, tidigare än de tyska, och flera håller öppet till 26 december. I Österrike är 8 december (Marie obefläckade avlelse) en helgdag, men många affärer har öppet och marknaderna går som vanligt, så räkna med en fullsatt dag.
+**Wien.** Den största marknaden ligger framför rådhuset (Rathausplatz), och de vid Spittelberg, Karlsplatz och Schönbrunn är mindre och lugnare. Wiens marknader öppnar ofta redan i mitten av november, tidigare än de tyska, och flera håller öppet till 26 december. I Österrike är 8 december en helgdag. Kolla öppettiderna för de butiker och marknader du vill besöka.
 
 **Strasbourg.** Staden kallar sig "julens huvudstad", med marknader utspridda över gamla stans ö, och de brukar ha öppet från slutet av november till 24 december. Räkna med säkerhetskontroller vid ingångarna till ön och mycket folk på helgerna.
 

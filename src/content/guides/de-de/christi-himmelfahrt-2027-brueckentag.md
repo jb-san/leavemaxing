@@ -6,7 +6,7 @@ locale: de-DE
 translationKey: ascension-day-2027-bridge-day-trips
 category: holiday-breaks
 published: "2026-11-23"
-updated: "2026-11-23"
+updated: "2026-12-03"
 countries: ["DE"]
 years: [2027]
 ---
@@ -26,7 +26,7 @@ Der 1. Mai fällt 2027 auf einen Samstag, der Feiertag geht also verloren. Dafü
 
 Die lange Variante reicht bis Pfingstmontag: zwölf Tage für sechs Urlaubstage.
 
-Viele Arbeitgeber schließen am Freitag nach Himmelfahrt ohnehin, und viele Schulen geben den Tag ebenfalls frei. Frag also nach, bevor du einen Urlaubstag dafür verbrauchst. Im [Brückentage-Planer 2027](/de-de/brueckentage-2027/) kannst du mit deinem eigenen Urlaubsanspruch sehen, wo deine Tage am meisten bringen; für dein Bundesland gibt es eine eigene Seite, etwa [Hessen](/de-de/brueckentage-2027/hessen/) oder [Sachsen](/de-de/brueckentage-2027/sachsen/).
+Frag bei der Arbeit und in der Schule nach, ob der Freitag nach Himmelfahrt frei ist, bevor du Urlaub beantragst. Im [Brückentage-Planer 2027](/de-de/brueckentage-2027/) kannst du mit deinem eigenen Urlaubsanspruch sehen, wo deine Tage am meisten bringen; für dein Bundesland gibt es eine eigene Seite, etwa [Hessen](/de-de/brueckentage-2027/hessen/) oder [Sachsen](/de-de/brueckentage-2027/sachsen/).
 
 ## Wofür vier Tage Anfang Mai gut sind
 

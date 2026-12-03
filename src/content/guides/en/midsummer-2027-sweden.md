@@ -6,7 +6,7 @@ locale: en
 translationKey: midsummer-2027-sweden
 category: holiday-breaks
 published: "2026-11-24"
-updated: "2026-11-24"
+updated: "2026-12-03"
 countries: ["SE"]
 years: [2027]
 ---
@@ -15,7 +15,7 @@ Midsummer is the Swedish holiday that Swedes themselves rate highest: a long lig
 
 ## The dates and the leave they take
 
-Midsummer Day, the Saturday, is the official public holiday. Midsummer Eve isn't one by law, but it's a de facto day off for almost everyone: most employers close, and our planner treats it as a day off. So the base break is three days from Friday to Sunday, without any leave.
+Midsummer Day, the Saturday, is a public holiday. The Swedish Annual Leave Act treats Midsummer Eve like a Sunday when counting leave days. The planner and the examples assume you work Monday to Friday and have the eve off under your agreement or roster. That gives you three days off, Friday to Sunday, with no leave days used.
 
 | Break | Days off | Leave days |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ Midsummer Day, the Saturday, is the official public holiday. Midsummer Eve isn't
 | Fri 25 June – Sun 4 July | 10 | 28 June – 2 July (5) |
 | Sat 19 June – Sun 4 July | 16 | 21–24 June, 28 June – 2 July (9) |
 
-The four days before Midsummer (21–24 June) are the best value: four leave days for nine days off. The week after starts the main holiday season for many people, and Swedish law gives employees the right to four consecutive weeks of leave in June, July or August unless they agree otherwise, so the Midsummer week is often where the summer holiday begins.
+The four days before Midsummer (21–24 June) are the best value: four leave days for nine days off. Under Section 12 of the Swedish Annual Leave Act, the usual rule is at least four consecutive weeks off during June to August unless you agree otherwise. If you want to start your summer break around Midsummer, check the dates with your employer.
 
 Add your allowance in the planner for [Sweden 2027](/se/2027/) to see how Midsummer combines with the rest of your year.
 
@@ -71,12 +71,12 @@ North of the Arctic Circle, the sun doesn't set at all around Midsummer. In Kiru
 
 ## Practical tips
 
-1. **Systembolaget is closed from Midsummer Eve until Monday.** The state alcohol shops don't open on Midsummer Eve or over the weekend, and the Thursday queues are long. Shop on Wednesday or earlier.
+1. **Check Systembolaget's Midsummer opening hours.** Plan to shop a few days ahead if you need to.
 2. **Shops have shorter hours.** Supermarkets are usually open on Midsummer Eve, with shorter hours, and some close on Midsummer Day. Buy what you need for the weekend in advance.
 3. **Travel on Thursday, or early Friday.** The roads out of Stockholm, Gothenburg and Malmö are at their busiest on Thursday afternoon and Friday morning, and trains on those days sell out. Coming back, Sunday afternoon is the peak.
 4. **Plan for any weather.** Midsummer weather is famously unreliable: anything from 25 °C and sun to 12 °C and rain. Bring a warm jumper and a rain jacket, and plan a dry alternative.
 5. **Bring mosquito repellent.** Especially by lakes, in the forest and in the north.
-6. **If you go abroad instead, go on Saturday.** Some Swedes use Midsummer to fly south. Friday departures are expensive; Saturday or the following Monday are often cheaper.
+6. **Compare departure days if you plan to fly.** Check Friday fares against departures on Saturday and the following Monday.
 
 [Search flights from Stockholm to Visby, 24 – 27 June 2027](flights:STO/VBY/2027-06-24/2027-06-27)
 
