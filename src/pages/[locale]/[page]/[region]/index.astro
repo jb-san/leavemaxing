@@ -19,7 +19,7 @@ import { regionalPageAlternates } from "~/lib/hreflang";
 import { regionCopy } from "~/lib/regionLabels";
 import { defaultSettings } from "~/lib/settings";
 import { calculateBridgePlans } from "~/lib/bridgeDays";
-import { bridgeLinkLabel, localizedSeasonal, pageJsonLd, regionPlace, whereFor } from "~/lib/seasonalSeo";
+import { bridgeLinkLabel, localizedPageFaq, localizedSeasonal, pageJsonLd, regionPlace, whereFor } from "~/lib/seasonalSeo";
 import { toPlanInput, yearsNeeded } from "~/lib/planInput";
 import { plan } from "~/lib/planner/plan";
 import { bridgeRows, bridgeTableCopy, germanStateLanding, germanStateSummaries, inState } from "~/lib/landingPages";
@@ -161,7 +161,7 @@ const germanState =
     : null;
 const title = germanState?.title ?? seasonal.title;
 const description = germanState?.description ?? seasonal.description;
-const faq = germanState ? [...seasonal.faq, germanState.faq] : seasonal.faq;
+const faq = localizedPageFaq(locale, germanState ? [...seasonal.faq, germanState.faq] : seasonal.faq);
 const tableRows = germanState ? bridgeRows(file, locale.country, regionCode, locale.code) : [];
 const tableCopy = germanState ? bridgeTableCopy("de-DE", year, whereFor(locale.code, place), tableRows.length) : null;
 const states = germanState
@@ -328,14 +328,6 @@ const regionalHolidays = file.holidays.filter(h =>
         <h2 class="text-2xl font-bold mb-4">{locale.translations.faqHeading}</h2>
         <div class="space-y-6" data-seasonal-faq>
           {faq.map((item) => (
-            <div>
-              <h3 class="font-bold text-lg mb-2">{item.question}</h3>
-              <p class="text-muted">{item.answer}</p>
-            </div>
-          ))}
-        </div>
-        <div class="mt-6 space-y-6">
-          {locale.translations.faq.map((item) => (
             <div>
               <h3 class="font-bold text-lg mb-2">{item.question}</h3>
               <p class="text-muted">{item.answer}</p>

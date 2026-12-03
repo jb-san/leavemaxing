@@ -3,6 +3,7 @@
  * Each locale has a language code, native term for "bridge days", and translations.
  */
 import type { Plural } from "~/i18n/types";
+import type { FaqItem } from "~/lib/seasonalSeo";
 
 /** Count phrase. `few` defaults to `many` for languages without a paucal form. */
 function unit(one: string, many = one, few = many): Plural {
@@ -28,6 +29,8 @@ export interface LocaleConfig {
   defaultBudget: number;
   /** Translations for UI and content */
   translations: Translations;
+  /** Additional questions for a specific year on the national page. */
+  yearFaq?: Partial<Record<number, FaqItem[]>>;
 }
 
 export interface Translations {
@@ -53,10 +56,7 @@ export interface Translations {
   intro: string;
 
   // FAQ questions and answers (3-5 per locale)
-  faq: Array<{
-    question: string;
-    answer: string;
-  }>;
+  faq: FaqItem[];
 
   // Links
   otherYears: string;
@@ -210,6 +210,29 @@ export const locales: Record<string, LocaleConfig> = {
     bridgeTerm: "klämdagar",
     slug: "klamdagar",
     defaultBudget: 25,
+    yearFaq: {
+      2027: [
+        {
+          question: "Blir det någon klämdag vid nationaldagen 2027?",
+          answer: "Nej. Nationaldagen infaller söndag 6 juni och ger ingen ersättningsdag.",
+        },
+        {
+          question: "Hur får jag längst påskledighet 2027?",
+          answer:
+            "Ta semester 22–25 mars och 30 mars–2 april för 16 dagar ledigt, 20 mars–4 april. Med fyra semesterdagar 30 mars–2 april får du tio dagar, 26 mars–4 april.",
+        },
+        {
+          question: "Hur ledig blir jag i jul och nyår 2027?",
+          answer:
+            "Om du är ledig på aftnarna ger fyra semesterdagar 27–30 december tio dagar ledigt, 24 december 2027–2 januari 2028. Tar du också ledigt 3–5 och 7 januari får du 17 dagar till och med 9 januari med åtta semesterdagar.",
+        },
+        {
+          question: "När är sportlovet 2027?",
+          answer:
+            "Sportlovet varierar mellan kommunerna. I de kommunala grundskolorna har Stockholm lov vecka 9 (1–5 mars), Göteborg vecka 7 (15–19 februari) och Malmö vecka 8 (22–26 februari).",
+        },
+      ],
+    },
     translations: {
       pageTitle: "Klämdagar {year}: Så gör du {leave} semesterdagar till {total} lediga dagar",
       pageDescription:
@@ -229,27 +252,27 @@ export const locales: Record<string, LocaleConfig> = {
         {
           question: "Vad är klämdagar?",
           answer:
-            "Klämdagar är vardagar som ligger mellan en helgdag och en helg. Genom att ta semester dessa dagar skapar du längre sammanhängande ledighetsperioder. En klämdag kan förvandla en långhelg till en hel vecka ledig.",
+            "En klämdag är en arbetsdag mellan en helgdag och en helg. Tar du semester den dagen får du en längre sammanhängande ledighet.",
         },
         {
           question: "När räknas en dag som klämdag?",
           answer:
-            "En klämdag är en vardag (måndag-fredag) som ligger mellan en röd dag och en helg. Till exempel om en helgdag infaller på en torsdag, så är fredagen en klämdag. Tar du ledigt då får du en fyra dagar lång helg.",
+            "När en helgdag infaller på en torsdag blir fredagen en klämdag för dig som jobbar måndag till fredag. Tar du semester på fredagen får du fyra dagar ledigt.",
         },
         {
           question: "Hur många semesterdagar har jag rätt till?",
           answer:
-            "I Sverige har du enligt semesterlagen rätt till minst 25 semesterdagar per år. Under ditt första anställningsår intjänar du 2,08 dagar per månad. Många kollektivavtal ger fler dagar, särskilt för äldre arbetstagare.",
+            "Du har rätt till 25 semesterdagar per semesterår (1 april–31 mars). Börjar du din anställning efter 31 augusti har du rätt till fem dagar det semesteråret. Hur många dagar som är betalda beror på vad du har tjänat in. Resten kan vara obetalda.",
         },
         {
           question: "Vad gäller för aftnar i Sverige?",
           answer:
-            "Midsommarafton, julafton och nyårsafton jämställs med söndagar enligt semesterlagen, vilket innebär att de flesta har ledigt dessa dagar även om de inte är officiella helgdagar. Dessa dagar räknas inte som semesterdagar.",
+            "Midsommarafton, julafton och nyårsafton jämställs med söndag enligt 3 a § semesterlagen och räknas aldrig som semesterdagar. Om du är ledig beror på ditt kollektivavtal eller anställningsavtal.",
         },
         {
           question: "När bör jag ansöka om semester på klämdagar?",
           answer:
-            "Planera och ansök så tidigt som möjligt, gärna redan under hösten innan. Populära klämdagar blir snabbt upptagna av kollegor. Många arbetsgivare kräver att sommarens huvudsemester (4 veckor) anmäls senast den 1 april.",
+            "Ta gärna upp dina önskemål tidigt, när ni planerar i december eller januari. Enligt 12 § semesterlagen har du rätt till minst fyra veckor i följd under juni–augusti om inget annat avtalats. Om arbetsgivaren bestämmer när du ska vara ledig ska du normalt få besked senast två månader före ledigheten (11 §).",
         },
       ],
       otherYears: "Andra år",

@@ -6,11 +6,13 @@ import { isSeasonalYearUrl } from "~/data/sitemap-config";
 import { findBridgeFacts } from "./bridgeFacts";
 import { BUILD_DATE } from "./buildDate";
 import { fromIso, toIso } from "./dates";
+import { weekendHolidayFaq } from "./landingPages";
 import { toPlanInput, yearsNeeded } from "./planInput";
 import { plan } from "./planner/plan";
 import {
   bestPageText,
   englishCountryTitle,
+  localizedPageFaq,
   localizedSeasonal,
   pageJsonLd,
   regionPlace,
@@ -21,6 +23,47 @@ import {
 import { defaultSettings } from "./settings";
 
 const dummy = { days: 4, bridges: 3, best: null };
+
+it("publishes every Swedish 2027 question with the same localized answer in FAQPage", () => {
+  const locale = locales["sv-SE"];
+  const file = readHolidayFile("SE", 2027);
+  if (!locale || !file) throw new Error("Missing Swedish 2027 data");
+  const where = whereFor(locale.code, null);
+  const text = localizedSeasonal({
+    localeCode: locale.code,
+    year: 2027,
+    where,
+    regional: false,
+    file,
+    country: locale.country,
+    region: null,
+    budget: 25,
+    daysOff: 58,
+    multiplier: 2.32,
+    breaks: [],
+    uiLocale: locale.code,
+  });
+  const computed = [...text.faq, weekendHolidayFaq("sv-SE", file, "SE", null, 2027, where)];
+  const visible = localizedPageFaq(locale, computed, 2027);
+  const schema = pageJsonLd({
+    title: text.title,
+    description: text.description,
+    url: "https://leavemaxxing.com/sv-se/klamdagar-2027/",
+    inLanguage: "sv",
+    faq: visible,
+  })["@graph"].find((item) => item["@type"] === "FAQPage");
+
+  expect(locale.yearFaq?.[2027]).toHaveLength(4);
+  expect(visible).toEqual([...computed, ...locale.translations.faq, ...(locale.yearFaq?.[2027] ?? [])]);
+  expect(schema).toMatchObject({
+    mainEntity: visible.map(({ question, answer }) => ({ name: question, acceptedAnswer: { text: answer } })),
+  });
+  expect(JSON.stringify(schema)).toContain("en faktor på 2,3×");
+  expect(JSON.stringify(schema)).toContain("7 maj");
+  expect(JSON.stringify(schema)).toContain("6–9 maj");
+  expect(localizedPageFaq(locale, computed, 2028)).toEqual([...computed, ...locale.translations.faq]);
+  expect(localizedPageFaq(locale, computed)).toEqual([...computed, ...locale.translations.faq]);
+});
 
 function titlesFor(localeCode: string, year: number): string[] {
   const locale = locales[localeCode];
