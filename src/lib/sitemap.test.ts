@@ -1,8 +1,8 @@
 import sitemap from "@astrojs/sitemap";
 import { describe, expect, it, vi } from "vitest";
 import "../../astro.config.mjs";
-import { guideLastmod } from "../../integrations/guide-dates.mjs";
 import { isNoindexRegionPage } from "~/data/sitemap-config";
+import { guideLastmod } from "../../integrations/guide-dates.mjs";
 
 vi.mock("@astrojs/sitemap", () => ({
   default: vi.fn(() => ({ name: "@astrojs/sitemap", hooks: {} })),

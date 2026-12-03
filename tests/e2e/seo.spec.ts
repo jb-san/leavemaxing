@@ -66,6 +66,7 @@ test("2027 landing pages carry their H1, clean canonical and hreflang, computed 
     await expect(page.locator("h1")).toHaveText(await page.title());
     expect(await page.locator("h1").innerText()).not.toMatch(FLAG);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", url);
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     if (item.lang) {
       await expect(page.locator(`link[rel="alternate"][hreflang="${item.lang}"]`)).toHaveAttribute(
         "href",
@@ -97,6 +98,36 @@ test("2027 landing pages carry their H1, clean canonical and hreflang, computed 
   await page.goto("/sv-se/klamdagar-2027/");
   await expect(page.locator("[data-month]")).toHaveCount(12);
   await expect(page.locator("#maj")).toHaveText("Klämdagar maj 2027");
+});
+
+test("Spanish regions and 2028 regions are served with noindex,follow and excluded from the sitemap", async ({
+  page,
+}) => {
+  test.skip(test.info().project.name !== "desktop", "the built files are the same for both browsers");
+  const sitemap = readFileSync(join(process.cwd(), "dist", "sitemap-0.xml"), "utf8");
+  for (const path of [
+    "/es-es/puentes-2027/galicia/",
+    "/es-es/puentes-2028/galicia/",
+    "/de-de/brueckentage-2028/bayern/",
+    "/de-ch/brueckentage-2028/bern/",
+  ]) {
+    expect(sitemap).not.toContain(`<loc>https://leavemaxxing.com${path}</loc>`);
+    expect((await page.goto(path))?.ok()).toBe(true);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex,follow");
+    await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
+  }
+
+  for (const path of [
+    "/de-ch/brueckentage-2027/bern/",
+    "/es-es/puentes-2027/",
+    "/es-es/puentes-2028/",
+    "/de-de/brueckentage-2028/",
+    "/de/2028/",
+  ]) {
+    expect(sitemap).toContain(`<loc>https://leavemaxxing.com${path}</loc>`);
+    expect((await page.goto(path))?.ok()).toBe(true);
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  }
 });
 
 const answers = [

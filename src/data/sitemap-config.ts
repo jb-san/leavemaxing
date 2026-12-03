@@ -85,8 +85,7 @@ export function isSeasonalYearUrl(url: string): boolean {
   return SEASONAL_YEAR.test(url);
 }
 
-const REGION_PAGE =
-  /^(?:https?:\/\/[^/?#]+)?\/([a-z]{2}-[a-z]{2})\/[^/?#]+-(\d{4})\/[^/?#]+\/?(?:[?#]|$)/;
+const REGION_PAGE = /^(?:https?:\/\/[^/?#]+)?\/([a-z]{2}-[a-z]{2})\/[^/?#]+-(\d{4})\/[^/?#]+\/?(?:[?#]|$)/;
 
 export function isNoindexRegionPage(url: string): boolean {
   const region = REGION_PAGE.exec(url);
