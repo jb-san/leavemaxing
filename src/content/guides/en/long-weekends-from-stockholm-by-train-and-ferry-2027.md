@@ -1,6 +1,6 @@
 ---
 title: "Long weekends from Stockholm by train and ferry in 2027"
-description: "Three Swedish long weekends to travel in 2027: Easter, Ascension and Midsummer. Trips that need no flight: Gothenburg, Copenhagen and Oslo by train, Helsinki, Tallinn and Åland by overnight ferry, Gotland and the archipelago."
+description: "Three long weekends from Stockholm in 2027: Easter, Ascension and Midsummer. Take the train to Gothenburg, Copenhagen or Oslo, or the ferry to Helsinki, Tallinn, Åland, Gotland or the archipelago."
 ogTitle: "Stockholm long weekends by train & ferry"
 locale: en
 translationKey: long-weekends-from-stockholm-by-train-and-ferry-2027

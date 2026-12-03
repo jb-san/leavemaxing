@@ -1,6 +1,6 @@
 ---
 title: "Långhelger från Stockholm med tåg och färja 2027"
-description: "Tre långhelger att resa på 2027: påsk, Kristi himmelfärd och midsommar. Resor utan flyg: Göteborg, Köpenhamn och Oslo med tåg, Helsingfors, Tallinn och Åland med nattfärja, Gotland och skärgården."
+description: "Tre långhelger från Stockholm 2027: påsk, Kristi himmelfärd och midsommar. Ta tåget till Göteborg, Köpenhamn eller Oslo, eller färjan till Helsingfors, Tallinn, Åland, Gotland eller skärgården."
 ogTitle: "Långhelger med tåg och färja 2027"
 locale: sv-SE
 translationKey: long-weekends-from-stockholm-by-train-and-ferry-2027
