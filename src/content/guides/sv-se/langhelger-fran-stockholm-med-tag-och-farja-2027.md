@@ -1,19 +1,19 @@
 ---
 title: "Långhelger från Stockholm med tåg och färja 2027"
-description: "Årets långhelger 2027 är påsk, Kristi himmelfärd och midsommar. Resor utan flyg: Göteborg, Köpenhamn och Oslo med tåg, Helsingfors, Tallinn och Åland med nattfärja, Gotland och skärgården."
+description: "Tre långhelger från Stockholm 2027: påsk, Kristi himmelfärd och midsommar. Ta tåget till Göteborg, Köpenhamn eller Oslo, eller färjan till Helsingfors, Tallinn, Åland, Gotland eller skärgården."
 ogTitle: "Långhelger med tåg och färja 2027"
 locale: sv-SE
 translationKey: long-weekends-from-stockholm-by-train-and-ferry-2027
 category: destinations
 published: "2026-11-25"
-updated: "2026-11-25"
+updated: "2026-12-03"
 countries: ["SE"]
 years: [2027]
 ---
 
 2027 är inget generöst år för långhelger. Första maj (1 maj) och alla helgons dag (6 november) är lördagar, nationaldagen 6 juni en söndag, och juldagen och annandag jul 2027 hamnar på lördag och söndag. Helgdagar som hamnar på en helg flyttas inte i Sverige, så de är helt enkelt förlorade.
 
-Kvar blir tre bra långhelger, plus det du själv bygger med semesterdagar. Den här guiden handlar om resor från Stockholm under de helgerna som inte kräver flyg: tåg till de andra nordiska huvudstäderna, nattfärjor över Östersjön och öarna närmare hemmet.
+Här är tre långhelger att resa på från Stockholm under våren och försommaren. Guiden tar upp resor som går att göra utan flyg: tåg till de andra nordiska huvudstäderna, nattfärjor över Östersjön och öarna närmare hemmet.
 
 ## Långhelgerna 2027
 
@@ -23,7 +23,7 @@ Kvar blir tre bra långhelger, plus det du själv bygger med semesterdagar. Den 
 | Kristi himmelfärd: tors 6 – sön 9 maj | 4 | fre 7 maj (1) |
 | Midsommar: fre 25 – sön 27 juni | 3 | inga |
 
-Midsommarafton är inte röd dag enligt lag, men nästan alla arbetsplatser behandlar den som en. Varje helg kan förlängas med några semesterdagar; i planeraren för [klämdagar 2027](/sv-se/klamdagar-2027/) ser du hur långt dina egna dagar räcker. Vi har egna guider om [Kristi himmelfärd](/sv-se/guides/kristi-himmelfard-2027-klamdag/) och [midsommar](/sv-se/guides/midsommar-2027/).
+Midsommarhelgen i tabellen förutsätter att du har midsommarafton ledig enligt ditt avtal eller schema. Semesterlagen jämställer aftonen med en söndag när semesterdagar räknas. Varje helg kan förlängas med några semesterdagar; i planeraren för [klämdagar 2027](/sv-se/klamdagar-2027/) ser du hur långt dina egna dagar räcker. Vi har egna guider om [Kristi himmelfärd](/sv-se/guides/kristi-himmelfard-2027-klamdag/) och [midsommar](/sv-se/guides/midsommar-2027/).
 
 Restiderna nedan är typiska och ändras med tidtabeller och banarbeten, som är vanliga under långhelgerna. Kontrollera dem när du bokar.
 

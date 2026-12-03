@@ -6,7 +6,7 @@ locale: en
 translationKey: ascension-day-2027-bridge-day-trips
 category: holiday-breaks
 published: "2026-11-23"
-updated: "2026-11-23"
+updated: "2026-12-03"
 countries: ["SE", "DE"]
 years: [2027]
 ---
@@ -15,7 +15,7 @@ Ascension Day always falls on a Thursday, 39 days after Easter Sunday. In 2027 t
 
 ## Why Ascension matters more than usual in 2027
 
-In Sweden, 2027 is a poor year for spring holidays. May Day (1 May) is a Saturday and National Day (6 June) is a Sunday, and Sweden doesn't move holidays that fall on a weekend. Easter gives four days but no bridge. That makes the Friday after Ascension the only bridge day in the first half of the year, and the best-value leave day Swedes have until Midsummer.
+In Sweden, 2027 is a poor year for spring holidays. May Day (1 May) is a Saturday and National Day (6 June) is a Sunday, and Sweden doesn't move holidays that fall on a weekend. Easter gives four days but no bridge. Friday 7 May is the only date that bridges a public holiday and a weekend in Sweden on its own in 2027. Epiphany falls on Wednesday 6 January, so you can also bridge it to a weekend with two leave days, either 4–5 or 7–8 January.
 
 Germany does better: May Day is a Saturday there too, but Whit Monday follows on 17 May, and six states have Corpus Christi on Thursday 27 May, which is a second Thursday-plus-bridge weekend. We cover those in our [Pentecost and Corpus Christi guide](/guides/pentecost-corpus-christi-2027-germany/).
 
@@ -29,7 +29,7 @@ Germany does better: May Day is a Saturday there too, but Whit Monday follows on
 
 The difference between the two long versions is Whit Monday. It's a public holiday in Germany but hasn't been one in Sweden since 2005, when National Day replaced it, so the Swedish version ends on Whit Sunday, 16 May.
 
-Many employers in both countries close on the Friday after Ascension anyway, and many schools give it as a day off too, so check before you spend a leave day on it. Plug your own allowance into the planner for [Sweden 2027](/se/2027/) or [Germany 2027](/de/2027/) to see where else your days go furthest.
+Municipal compulsory schools in Stockholm, Gothenburg and Malmö have Friday 7 May off. Check your own school calendar and ask your employer whether Friday is a working day for you before requesting leave. Plug your own allowance into the planner for [Sweden 2027](/se/2027/) or [Germany 2027](/de/2027/) to see where else your days go furthest.
 
 ## What four days in early May is good for
 

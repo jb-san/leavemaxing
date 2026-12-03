@@ -6,7 +6,7 @@ locale: sv-SE
 translationKey: midsummer-2027-sweden
 category: holiday-breaks
 published: "2026-11-24"
-updated: "2026-11-24"
+updated: "2026-12-03"
 countries: ["SE"]
 years: [2027]
 ---
@@ -15,7 +15,7 @@ Midsommar är den högtid som många svenskar själva sätter högst: en lång l
 
 ## Datumen och hur många semesterdagar de kostar
 
-Midsommardagen, lördagen, är den officiella röda dagen. Midsommarafton är inte helgdag enligt lag, men i praktiken ledig för nästan alla: de flesta arbetsgivare håller stängt, och vår planerare räknar den som ledig. Grundledigheten är alltså tre dagar, fredag till söndag, utan en enda semesterdag.
+Midsommardagen, lördagen, är allmän helgdag. Semesterlagen jämställer midsommarafton med en söndag när semesterdagar räknas. Planeraren och exemplen utgår från att du jobbar måndag till fredag och har ledigt på aftonen enligt ditt avtal eller schema. Då får du tre dagar ledigt, fredag till söndag, utan någon semesterdag.
 
 | Ledighet | Lediga dagar | Semesterdagar |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ Midsommardagen, lördagen, är den officiella röda dagen. Midsommarafton är in
 | fre 25 juni – sön 4 juli | 10 | 28 juni – 2 juli (5) |
 | lör 19 juni – sön 4 juli | 16 | 21–24 juni, 28 juni – 2 juli (9) |
 
-De fyra dagarna före midsommar (21–24 juni) ger mest: fyra semesterdagar för nio dagars ledighet. Veckan efter är för många starten på sommarsemestern. Semesterlagen ger dig rätt till fyra veckors sammanhängande semester under juni, juli eller augusti om ni inte kommer överens om något annat, så midsommarveckan blir ofta där sommarledigheten börjar.
+De fyra dagarna före midsommar (21–24 juni) ger mest: fyra semesterdagar för nio dagars ledighet. Enligt 12 § semesterlagen är huvudregeln minst fyra sammanhängande veckors ledighet under perioden juni–augusti, om ni inte avtalar om annat. Vill du börja sommarledigheten vid midsommar, stäm av datumen med arbetsgivaren.
 
 Lägg in dina dagar i planeraren för [klämdagar 2027](/sv-se/klamdagar-2027/) och se hur midsommar passar ihop med resten av året.
 
@@ -71,12 +71,12 @@ Norr om polcirkeln går solen inte ner alls kring midsommar, och i Kiruna och Ab
 
 ## Praktiska tips
 
-1. **Systembolaget är stängt från midsommarafton till måndag.** Butikerna öppnar inte på midsommarafton eller under helgen, och köerna på torsdagen är långa. Handla på onsdagen eller tidigare.
+1. **Kolla Systembolagets öppettider för midsommar.** Planera gärna inköpen några dagar i förväg.
 2. **Affärerna har kortare öppettider.** Matbutikerna har oftast öppet på midsommarafton, med kortare tider, och en del stänger på midsommardagen. Handla det du behöver till helgen i förväg.
 3. **Res på torsdagen eller tidigt på fredagen.** Vägarna ut från Stockholm, Göteborg och Malmö är som mest belastade torsdag eftermiddag och fredag morgon, och tågen de dagarna blir fullsatta. Hemåt är söndag eftermiddag värst.
 4. **Planera för allt slags väder.** Midsommarvädret är ökänt opålitligt: allt från 25 °C och sol till 12 °C och regn. Ta med en varm tröja och en regnjacka, och ha en plan för regn.
 5. **Ta med myggmedel.** Särskilt vid sjöar, i skogen och i norr.
-6. **Ska du utomlands i stället, åk på lördagen.** En del svenskar använder midsommar för att flyga söderut. Avgångar på fredagen är dyra; lördag eller måndagen efter är ofta billigare.
+6. **Jämför avresedagar om du ska flyga.** Kolla fredagens priser mot avgångarna på lördagen och måndagen efter.
 
 [Sök flyg från Stockholm till Visby, 24–27 juni 2027](flights:STO/VBY/2027-06-24/2027-06-27)
 

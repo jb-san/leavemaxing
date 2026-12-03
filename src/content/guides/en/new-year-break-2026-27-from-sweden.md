@@ -6,7 +6,7 @@ locale: en
 translationKey: new-year-break-2026-27-from-sweden
 category: destinations
 published: "2026-11-19"
-updated: "2026-11-25"
+updated: "2026-12-03"
 countries: ["SE"]
 years: [2026, 2027]
 ---
@@ -15,7 +15,7 @@ The 2026/27 holidays fall well in Sweden. Christmas Eve is a Thursday, New Year'
 
 ## The dates, and how many leave days they take
 
-Christmas Eve (julafton) and New Year's Eve (nyårsafton) aren't public holidays in Swedish law, but most workplaces treat them as days off, and the planner counts them that way. If yours doesn't, add a day to each option below.
+Under Section 3 a of the Swedish Annual Leave Act, Christmas Eve (julafton) and New Year's Eve (nyårsafton) are treated like Sundays when counting annual leave. The planner and the table assume a Monday to Friday schedule with both eves off. If you're rostered to work on either eve, ask your employer how to arrange time off for that shift.
 
 | Break | Days off | Leave days to book |
 | --- | --- | --- |

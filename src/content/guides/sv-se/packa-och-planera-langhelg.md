@@ -6,7 +6,7 @@ locale: sv-SE
 translationKey: packing-and-planning-four-day-weekends
 category: planning-tips
 published: "2026-11-22"
-updated: "2026-11-22"
+updated: "2026-12-03"
 countries: ["SE"]
 years: [2027]
 ---
@@ -37,7 +37,7 @@ På en kort resa är den största risken inte att betala för mycket, utan att f
 
 1. **Resan dit och hem,** inklusive tåget till flygplatsen om du är beroende av ett tidigt.
 2. **Boendet,** nära det du ska göra. På en kort resa är ett centralt läge värt mer än ett finare rum längre ut.
-3. **Tidsbokade biljetter till de en eller två sevärdheter du bryr dig mest om.** Många kända sevärdheter i Europa kräver numera tidsbokade biljetter köpta på nätet, och de tar slut under långhelger: Anne Frank-huset i Amsterdam, Sagrada Família i Barcelona, Alhambra i Granada, Nattvarden i Milano och Vatikanmuseerna, till exempel.
+3. **Tidsbokade biljetter till de en eller två sevärdheter du bryr dig mest om.** Många kända sevärdheter i Europa kräver numera tidsbokade biljetter köpta på nätet, och de kan ta slut under långhelger. Kolla vad som gäller för Sagrada Família i Barcelona, Alhambra i Granada, Nattvarden i Milano och Vatikanmuseerna, till exempel.
 4. **En middag,** den mest efterfrågade kvällen, oftast lördagen.
 
 Boka inte ett fullt schema. På fyra dagar ger högst två fasta punkter om dagen utrymme för det du upptäcker på plats.

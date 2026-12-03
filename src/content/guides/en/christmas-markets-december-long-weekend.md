@@ -6,12 +6,12 @@ locale: en
 translationKey: christmas-markets-december-long-weekend
 category: holiday-breaks
 published: "2026-11-18"
-updated: "2026-11-24"
+updated: "2026-12-03"
 countries: ["DE", "SE"]
 years: [2026, 2027]
 ---
 
-December has no public holidays before Christmas in Germany or Sweden, so a Christmas market trip costs leave. The good news is that it doesn't cost much: one leave day on a Friday or Monday makes a three-day weekend, and two make four days, which is plenty for one city and its markets. This guide covers the classic markets, when they usually run, and which weekends to pick in December 2026.
+If you work Monday to Friday and want to extend an Advent weekend, take Friday or Monday off for three days away. Two leave days make four days off, which is plenty for one city and its markets. This guide covers the classic markets, when they usually run, and which weekends to pick in December 2026.
 
 ## The Advent weekends in 2026
 
@@ -26,7 +26,7 @@ Christmas Day 2026 is a Friday, so the four Sundays of Advent are 29 November an
 
 Our advice:
 
-- **The second and third weekends** are the sweet spot. Every market is open, and the crowds are lighter than on the last weekend before Christmas.
+- **The second and third weekends** are the sweet spot. Check which markets are open on your dates.
 - **Go Thursday to Sunday, not Friday to Monday.** Thursday evenings at the markets are busy with locals but manageable; Saturday afternoons and evenings are the most crowded time of the week almost everywhere. Arriving on Thursday gives you a quiet Friday morning.
 - **Avoid the opening weekend in the most famous markets** if crowds bother you. Opening ceremonies are a spectacle but draw the biggest numbers.
 
@@ -36,7 +36,7 @@ For next year: in 2027, Christmas Day is a Saturday, so the Advent Sundays are 2
 
 Dates below are what these markets usually do; each one publishes its own dates for the year, so check before you book.
 
-**Nuremberg (Christkindlesmarkt).** The most famous of them all, on the main market square. It traditionally opens on the Friday before the first Sunday of Advent with the Christkind's prologue from the church balcony, which in 2026 would be Friday 27 November, and runs until Christmas Eve. Try Nürnberger Rostbratwurst (three small sausages in a roll), Lebkuchen and the red plum figures called Zwetschgenmännle. The city fills up on weekends; book a hotel early, or stay in nearby Fürth or Erlangen, both a short train ride away.
+**Nuremberg (Christkindlesmarkt).** The most famous of them all, on the main market square. It usually opens on the Friday before the first Sunday of Advent and runs until Christmas Eve. Check the opening hours for your dates before booking. Try Nürnberger Rostbratwurst (three small sausages in a roll), Lebkuchen and the red plum figures called Zwetschgenmännle. The city fills up on weekends; book a hotel early, or stay in nearby Fürth or Erlangen, both a short train ride away.
 
 **Dresden (Striezelmarkt).** One of the oldest Christmas markets in Germany, first held in the 15th century, on the Altmarkt. Dresden is a market city: there are several other markets in the old town, including a medieval one in the Stallhof. Try the Dresdner Christstollen. It usually runs from late November to Christmas Eve.
 
@@ -46,7 +46,7 @@ Dates below are what these markets usually do; each one publishes its own dates 
 
 ## Elsewhere in Europe
 
-**Vienna.** The biggest market is in front of the City Hall (Rathausplatz), and the ones at Spittelberg, Karlsplatz and Schönbrunn Palace are smaller and calmer. Vienna's markets often open in mid-November, earlier than Germany's, and several run until 26 December. In Austria, 8 December (the Immaculate Conception) is a public holiday, but many shops open and the markets run as normal, so expect a busy day.
+**Vienna.** The biggest market is in front of the City Hall (Rathausplatz), and the ones at Spittelberg, Karlsplatz and Schönbrunn Palace are smaller and calmer. Vienna's markets often open in mid-November, earlier than Germany's, and several run until 26 December. In Austria, 8 December is a public holiday. Check the opening hours of the shops and markets you want to visit.
 
 **Strasbourg.** The city calls itself the "Capital of Christmas", with markets spread across the old town island, and they usually run from late November until 24 December. Expect security checks at the entrances to the island and very busy weekends.
 

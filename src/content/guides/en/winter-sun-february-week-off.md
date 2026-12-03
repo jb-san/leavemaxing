@@ -6,27 +6,26 @@ locale: en
 translationKey: winter-sun-february-week-off
 category: destinations
 published: "2026-11-20"
-updated: "2026-11-24"
+updated: "2026-12-03"
 countries: ["SE", "DE"]
 years: [2027]
 ---
 
-There are no public holidays in February in Sweden or Germany, so a week of winter sun costs a full week of leave: five days for nine days off, from one Saturday to the Sunday after next. That makes it worth choosing the destination carefully. A lot of places sold as "winter sun" are mild rather than warm in February, and the difference between 16 °C and 22 °C is the difference between a city break with a jacket and lying by a pool.
+No named public holidays fall in February 2027 in Sweden or Germany, so a week of winter sun costs a full week of leave: five days for nine days off, from one Saturday to the Sunday after next. That makes it worth choosing the destination carefully. A lot of places sold as "winter sun" are mild rather than warm in February, and the difference between 16 °C and 22 °C is the difference between a city break with a jacket and lying by a pool.
 
 This guide gives realistic February conditions, flight times from Sweden and Germany, and the school-holiday weeks that drive prices.
 
 ## The school holiday weeks that set the prices
 
-**Sweden.** Sportlov, the winter sports week, is set by each municipality and spread over weeks 7 to 10. In 2027 those are:
+**Sweden.** Sportlov, the winter break, falls between weeks 7 and 10 depending on the municipality. These are the 2027 dates for municipal compulsory schools in the three cities.
 
-| Week | Dates |
-| --- | --- |
-| 7 | 15 – 21 February |
-| 8 | 22 – 28 February |
-| 9 | 1 – 7 March |
-| 10 | 8 – 14 March |
+| Municipality | Week | School holidays |
+| --- | --- | --- |
+| Gothenburg | 7 | 15–19 February |
+| Malmö | 8 | 22–26 February |
+| Stockholm | 9 | 1–5 March |
 
-Stockholm usually takes week 9, Gothenburg week 7 and Malmö week 8, with much of Norrland later, but municipalities change this, so check yours. Package trips to the Canaries and flights to the Alps are at their most expensive in the week your region is off, and noticeably cheaper the week before or after. If you don't have school-age children, avoid the week of your nearest big city.
+Other municipalities and independent schools may follow different dates. Check your school's calendar. If you can travel outside the school break, compare flight and package prices with the weeks either side.
 
 **Germany.** Winter holidays depend on the state. Some states have a week or so in February (often around carnival; Rosenmontag is 8 February 2027), some have only a day or two between school terms, and some have none. Check your state's school calendar before you book, both to plan around it and because the states with a February week push up prices to the Canaries and the Alps on those dates.
 
@@ -89,7 +88,7 @@ With only nine days, long-haul is possible but costs you most of two days in tra
 
 1. **Pick the week before the destination.** Prices move more with school holiday weeks than with the destination. If you're flexible, compare your sportlov week with the one either side of it.
 2. **Compare packages with flights plus hotel.** For the Canaries, Red Sea and Cape Verde, charter packages with flights from regional airports are often the cheapest, especially for families. For Madeira, Malta and Cyprus, building the trip yourself is often more flexible.
-3. **Book the return for Sunday if you can.** It gives you nine days off for five leave days, and Sunday returns are usually cheaper than Saturday ones in sportlov weeks.
+3. **Book the return for Sunday if you can.** It gives you nine days off for five leave days, and you can compare Sunday and Saturday fares before you book.
 4. **Check the luggage.** A winter-sun trip from a cold country means packing for two climates. Wear the heavy jacket onto the plane and pack the shorts.
 
 ## Our pick

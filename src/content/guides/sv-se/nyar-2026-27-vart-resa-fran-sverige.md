@@ -6,7 +6,7 @@ locale: sv-SE
 translationKey: new-year-break-2026-27-from-sweden
 category: destinations
 published: "2026-11-19"
-updated: "2026-11-25"
+updated: "2026-12-03"
 countries: ["SE"]
 years: [2026, 2027]
 ---
@@ -15,7 +15,7 @@ Röda dagarna ligger bra den här vintern. Julafton är en torsdag, nyårsafton 
 
 ## Datumen och hur många semesterdagar de kostar
 
-Julafton och nyårsafton är inte röda dagar enligt lag, men de flesta arbetsplatser behandlar dem som lediga dagar, och planeraren räknar dem så. Jobbar du på en arbetsplats där de inte är lediga får du lägga till en dag i varje alternativ nedan.
+Julafton och nyårsafton jämställs med söndagar när semester räknas enligt 3 a § semesterlagen. Planeraren och tabellen utgår från en arbetsvecka måndag till fredag med båda aftnarna lediga enligt ditt avtal eller schema. Om du är schemalagd på någon av aftnarna, fråga arbetsgivaren hur du kan ordna ledigt då.
 
 | Ledighet | Lediga dagar | Semesterdagar att ta ut |
 | --- | --- | --- |

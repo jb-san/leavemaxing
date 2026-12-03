@@ -6,7 +6,7 @@ locale: sv-SE
 translationKey: ascension-day-2027-bridge-day-trips
 category: holiday-breaks
 published: "2026-11-23"
-updated: "2026-11-23"
+updated: "2026-12-03"
 countries: ["SE"]
 years: [2027]
 ---
@@ -15,7 +15,7 @@ Kristi himmelsfärdsdag infaller alltid en torsdag, 39 dagar efter påskdagen. 2
 
 ## Därför är Kristi himmelfärd extra viktig 2027
 
-2027 är ett snålt år för röda dagar på våren. Första maj är en lördag och nationaldagen 6 juni en söndag, och i Sverige flyttas inte helgdagar som hamnar på en helg. Påsken ger fyra dagar men ingen klämdag. Fredagen efter Kristi himmelfärd blir därmed årets enda klämdag under första halvåret, och den semesterdag som ger mest ända fram till midsommar.
+2027 är ett snålt år för röda dagar på våren. Första maj är en lördag och nationaldagen 6 juni en söndag, och i Sverige flyttas inte helgdagar som hamnar på en helg. Påsken ger fyra dagar men ingen klämdag. Fredag 7 maj är årets enda klämdag i Sverige som ensam binder ihop en röd dag med en helg. Trettondedag jul infaller onsdag 6 januari och går att knyta till en helg med två semesterdagar, antingen 4–5 eller 7–8 januari.
 
 ## Datumen
 
@@ -26,7 +26,7 @@ Kristi himmelsfärdsdag infaller alltid en torsdag, 39 dagar efter påskdagen. 2
 
 Den långa varianten slutar på pingstdagen, söndag 16 maj. Annandag pingst är inte röd dag i Sverige sedan 2005, då nationaldagen tog dess plats.
 
-Många arbetsgivare håller stängt på klämdagen ändå, och många skolor har lovdag, så kolla vad som gäller innan du lägger en semesterdag på den. Lägg in dina egna dagar i planeraren för [klämdagar 2027](/sv-se/klamdagar-2027/) och se var de ger mest.
+Fredag 7 maj är lovdag i de kommunala grundskolorna i Stockholm, Göteborg och Malmö. Kolla med din egen skola och arbetsgivare om ni är lediga innan du ansöker om semester. Lägg in dina egna dagar i planeraren för [klämdagar 2027](/sv-se/klamdagar-2027/) och se var de ger mest.
 
 ## Vad fyra dagar i början av maj räcker till
 

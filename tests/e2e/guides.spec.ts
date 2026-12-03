@@ -23,7 +23,7 @@ test("the hub lists every English guide with date, category and reading time", a
   await expect(cards).toHaveCount(ENGLISH.length);
   for (const slug of ENGLISH)
     await expect(page.locator(`[data-guide-list] a[href="/guides/${slug}/"]`)).toHaveCount(1);
-  await expect(cards.first().locator("time")).toHaveAttribute("datetime", /^2026-11-\d{2}$/);
+  await expect(cards.first().locator("time")).toHaveAttribute("datetime", /^\d{4}-\d{2}-\d{2}$/);
   await expect(cards.first()).toContainText("min read");
   await expect(page.locator('link[rel="alternate"][type="application/rss+xml"]')).toHaveAttribute(
     "href",

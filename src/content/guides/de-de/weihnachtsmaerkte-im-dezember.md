@@ -6,12 +6,12 @@ locale: de-DE
 translationKey: christmas-markets-december-long-weekend
 category: holiday-breaks
 published: "2026-11-18"
-updated: "2026-11-24"
+updated: "2026-12-03"
 countries: ["DE"]
 years: [2026, 2027]
 ---
 
-Im Dezember gibt es vor Weihnachten keinen Feiertag, ein Weihnachtsmarkt-Wochenende kostet also Urlaub. Die gute Nachricht: nicht viel. Ein Urlaubstag am Freitag oder Montag macht drei Tage daraus, zwei Urlaubstage vier, und das reicht für eine Stadt und ihre Märkte. Hier findest du die klassischen Märkte, wann sie meist geöffnet haben und welche Wochenenden sich im Dezember 2026 anbieten.
+Wenn du von Montag bis Freitag arbeitest, kannst du ein Adventswochenende mit einem Urlaubstag am Freitag oder Montag auf drei freie Tage verlängern. Zwei Urlaubstage ergeben vier freie Tage, genug für eine Stadt und ihre Märkte. Hier findest du die klassischen Märkte, wann sie meist geöffnet haben und welche Wochenenden sich im Dezember 2026 anbieten.
 
 ## Die Adventswochenenden 2026
 
@@ -26,7 +26,7 @@ Der erste Weihnachtstag 2026 ist ein Freitag. Die vier Adventssonntage sind dami
 
 Unsere Empfehlung:
 
-- **Das zweite und dritte Adventswochenende** sind ideal. Alle Märkte haben geöffnet, und es ist weniger voll als am letzten Wochenende vor Weihnachten.
+- **Das zweite und dritte Adventswochenende** sind ideal. Prüfe, welche Märkte an deinen Reisedaten geöffnet sind.
 - **Donnerstag bis Sonntag statt Freitag bis Montag.** Donnerstagabends sind vor allem Einheimische unterwegs, das ist gut auszuhalten. Samstagnachmittag und -abend sind fast überall die vollsten Zeiten der Woche. Wer am Donnerstag ankommt, hat einen ruhigen Freitagvormittag.
 - **Das Eröffnungswochenende der berühmtesten Märkte meiden,** wenn dich Gedränge stört. Die Eröffnungen sind sehenswert, ziehen aber die meisten Menschen an.
 
@@ -36,7 +36,7 @@ Schon mal für nächstes Jahr: 2027 ist der erste Weihnachtstag ein Samstag. Die
 
 Die Angaben unten beschreiben, was diese Märkte üblicherweise machen. Jeder Markt veröffentlicht seine Termine fürs jeweilige Jahr; prüf sie vor der Buchung.
 
-**Nürnberg (Christkindlesmarkt).** Der berühmteste von allen, auf dem Hauptmarkt. Traditionell eröffnet er am Freitag vor dem ersten Advent mit dem Prolog des Christkinds von der Empore der Frauenkirche, 2026 wäre das Freitag, der 27. November, und er läuft bis Heiligabend. Probier Nürnberger Rostbratwürste (drei im Weggla), Lebkuchen und die Zwetschgenmännle. An den Wochenenden ist die Stadt voll; buch das Hotel früh oder übernachte im nahen Fürth oder Erlangen, beide sind nur eine kurze Zugfahrt entfernt.
+**Nürnberg (Christkindlesmarkt).** Der berühmteste von allen, auf dem Hauptmarkt. Er öffnet üblicherweise am Freitag vor dem ersten Advent und läuft bis Heiligabend. Prüfe vor dem Buchen die Öffnungszeiten für deine Reisedaten. Probier Nürnberger Rostbratwürste (drei im Weggla), Lebkuchen und die Zwetschgenmännle. An den Wochenenden ist die Stadt voll; buch das Hotel früh oder übernachte im nahen Fürth oder Erlangen, beide sind nur eine kurze Zugfahrt entfernt.
 
 **Dresden (Striezelmarkt).** Einer der ältesten Weihnachtsmärkte Deutschlands, zum ersten Mal im 15. Jahrhundert abgehalten, auf dem Altmarkt. Dresden ist eine Weihnachtsmarkt-Stadt: In der Altstadt gibt es mehrere weitere Märkte, darunter einen mittelalterlichen im Stallhof. Probier den Dresdner Christstollen. Meist läuft der Markt von Ende November bis Heiligabend.
 
@@ -46,7 +46,7 @@ Die Angaben unten beschreiben, was diese Märkte üblicherweise machen. Jeder Ma
 
 ## Im Rest Europas
 
-**Wien.** Der größte Markt steht vor dem Rathaus, die Märkte am Spittelberg, am Karlsplatz und vor Schloss Schönbrunn sind kleiner und ruhiger. Die Wiener Märkte öffnen oft schon Mitte November, früher als die deutschen, und einige laufen bis zum 26. Dezember. In Österreich ist der 8. Dezember (Mariä Empfängnis) Feiertag, viele Geschäfte öffnen aber, und die Märkte laufen ganz normal; rechne mit einem vollen Tag.
+**Wien.** Der größte Markt steht vor dem Rathaus, die Märkte am Spittelberg, am Karlsplatz und vor Schloss Schönbrunn sind kleiner und ruhiger. Die Wiener Märkte öffnen oft schon Mitte November, früher als die deutschen, und einige laufen bis zum 26. Dezember. In Österreich ist der 8. Dezember ein Feiertag. Prüfe die Öffnungszeiten der Geschäfte und Märkte, die du besuchen willst.
 
 **Straßburg.** Die Stadt nennt sich „Hauptstadt der Weihnacht“, die Märkte verteilen sich über die Altstadtinsel und laufen meist von Ende November bis zum 24. Dezember. An den Zugängen zur Insel gibt es Sicherheitskontrollen, die Wochenenden sind sehr voll. Von Karlsruhe, Offenburg oder Freiburg aus ist Straßburg schnell erreicht.
 
