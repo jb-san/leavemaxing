@@ -115,6 +115,8 @@ test("Spanish regions and 2028 regions are served with noindex,follow and exclud
     expect((await page.goto(path))?.ok()).toBe(true);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex,follow");
     await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
+    await expect(page.locator(`a[data-track="language_change"][href="${path}"]`)).toHaveCount(1);
+    await expect(page.locator(`a[hreflang][href="${path}"]`)).toHaveCount(0);
   }
 
   for (const path of [
