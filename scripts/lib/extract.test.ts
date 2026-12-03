@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { holidayName } from "../../src/lib/holidays";
+import { holidayName, isPublicHoliday, resolveHolidays } from "../../src/lib/holidays";
 import { extractCountryYear, listCountries, listRegions } from "./extract";
 
 /** Friday 19–25 June, Saturday 20–26 June, Saturday 31 Oct–6 Nov. */
@@ -10,6 +10,19 @@ const MIDSUMMER = {
   2029: { eve: "2029-06-22", day: "2029-06-23", saints: "2029-11-03" },
   2030: { eve: "2030-06-21", day: "2030-06-22", saints: "2030-11-02" },
 } as const;
+
+describe("Sweden's public holiday calendar", () => {
+  it("counts 13 public holidays and keeps the three eves available to the 2027 planner", () => {
+    const file = extractCountryYear("SE", 2027, []);
+    expect(file.holidays.filter(isPublicHoliday)).toHaveLength(13);
+    expect(file.holidays.filter((holiday) => holiday.type === "eve").map((holiday) => holiday.date)).toEqual([
+      "2027-06-25",
+      "2027-12-24",
+      "2027-12-31",
+    ]);
+    expect(resolveHolidays([file], null)).toHaveLength(16);
+  });
+});
 
 describe("floating weekday holidays", () => {
   it("puts Swedish Midsummer Eve on the Friday between 19 and 25 June", () => {

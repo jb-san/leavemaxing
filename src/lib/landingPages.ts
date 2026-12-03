@@ -9,7 +9,7 @@
 import { NL_REGIONS, NL_SCHOOL_HOLIDAYS, NL_SCHOOL_YEARS, type NlRegion } from "~/data/nlSchoolHolidays";
 import { type BridgeCluster, listBridgeClusters } from "./bridgeFacts";
 import { type DayNum, fromIso, parts, toIso, weekdayMon0 } from "./dates";
-import { appliesTo, type HolidayFile, holidayName } from "./holidays";
+import { appliesTo, type HolidayFile, holidayName, isPublicHoliday } from "./holidays";
 import type { Break } from "./planner/types";
 import { regionCopy } from "./regionLabels";
 import type { FaqItem } from "./seasonalSeo";
@@ -270,7 +270,8 @@ export function weekendHolidayFaq(
   year: number,
   where: string,
 ): FaqItem {
-  const list = holidaysFor(file, country, region, locale).filter((h) => !h.onWorkday);
+  const publicHolidays = { ...file, holidays: file.holidays.filter(isPublicHoliday) };
+  const list = holidaysFor(publicHolidays, country, region, locale).filter((h) => !h.onWorkday);
   const items = list.map((h) => `${h.name} (${longDate(locale, h.day)})`);
   const and = AND[locale] ?? "and";
   switch (locale) {

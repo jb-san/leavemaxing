@@ -235,7 +235,12 @@ export const svSE: Copy = {
   },
   holiday: {
     title: "Helgdagar i {country} {year}",
-    intro: p("{count} nationell helgdag", "{count} nationella helgdagar"),
+    intro: p("{count} allmän helgdag", "{count} allmänna helgdagar"),
+    eves: {
+      intro: " och {count} aftnar som räknas som söndagar enligt semesterlagen",
+      label: "Afton (ingen röd dag)",
+      tip: "Kolla ditt kollektivavtal eller anställningsavtal",
+    },
     regional: ", plus regionala",
     bridgeNote: "Helgdagar på en tisdag eller torsdag är de bästa klämdagarna.",
     table: "Tabell över helgdagar",

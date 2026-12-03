@@ -237,6 +237,11 @@ export const en: Copy = {
   holiday: {
     title: "Public holidays in {country} {year}",
     intro: p("{count} national public holiday", "{count} national public holidays"),
+    eves: {
+      intro: " and {count} eves treated as Sundays for annual leave",
+      label: "Eve (outside the public holiday calendar)",
+      tip: "Check your collective agreement or employment contract",
+    },
     regional: ", plus regional ones",
     bridgeNote: "Holidays on a Tuesday or Thursday are the best bridge days.",
     table: "Public holidays table",

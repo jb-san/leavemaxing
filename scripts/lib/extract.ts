@@ -20,7 +20,6 @@ export function weekdayOnOrAfter(year: number, month: number, day: number, weekd
  */
 const FLOATING_FIXES: Record<string, Array<{ name: string; date: (year: number) => string }>> = {
   SE: [
-    { name: "Midsummer Eve", date: (year) => weekdayOnOrAfter(year, 6, 19, 5) },
     { name: "Midsummer Day", date: (year) => weekdayOnOrAfter(year, 6, 20, 6) },
     { name: "All Saints' Day", date: (year) => weekdayOnOrAfter(year, 10, 31, 6) },
   ],
@@ -41,6 +40,7 @@ interface RawDay {
   name: string;
   local: string;
   names: Record<string, string>;
+  type?: HolidayEntry["type"];
 }
 
 /**
@@ -52,19 +52,14 @@ function nativeHolidayName(lang: string, name: string): string {
   return name.replaceAll("(замінити день)", "(перенесений вихідний)");
 }
 
-/**
- * Country-specific de facto non-working days that aren't in date-holidays as public holidays.
- * These are days that are culturally/legally treated as days off but not marked as "public" type.
- */
-const DE_FACTO_HOLIDAYS: Record<
-  string,
-  Array<{ month: number; day: number; name: string; local?: string }>
-> = {
-  SE: [
-    { month: 12, day: 24, name: "Christmas Eve", local: "Julafton" },
-    { month: 12, day: 31, name: "New Year's Eve", local: "Nyårsafton" },
-  ],
-};
+// date-holidays marks these as bank holidays. Sweden's Annual Leave Act treats them as Sundays.
+function swedishEves(year: number): RawDay[] {
+  return [
+    { date: weekdayOnOrAfter(year, 6, 19, 5), name: "Midsummer Eve", local: "Midsommarafton" },
+    { date: `${year}-12-24`, name: "Christmas Eve", local: "Julafton" },
+    { date: `${year}-12-31`, name: "New Year's Eve", local: "Nyårsafton" },
+  ].map((eve) => ({ ...eve, names: { sv: eve.local }, type: "eve" }));
+}
 
 /**
  * Holidays to exclude for specific countries (by name pattern).
@@ -147,30 +142,10 @@ export function extractCountryYear(country: string, year: number, regions: strin
     }
   }
 
-  const deFacto = DE_FACTO_HOLIDAYS[country];
-  if (deFacto) {
-    for (const h of deFacto) {
-      const date = `${year}-${String(h.month).padStart(2, "0")}-${String(h.day).padStart(2, "0")}`;
-      const localName = h.local ?? h.name;
-      const raw: RawDay = {
-        date,
-        name: h.name,
-        local: localName,
-        names: localName !== h.name ? { sv: localName } : {},
-      };
-      entries.set(key(raw), { day: raw, national: true, regions: new Set() });
-    }
-  }
-
-  // Midsommarafton is a bank holiday, not type "public", but the Annual Leave Act treats it as a Sunday.
   if (country === "SE") {
-    const raw: RawDay = {
-      date: weekdayOnOrAfter(year, 6, 19, 5),
-      name: "Midsummer Eve",
-      local: "Midsommarafton",
-      names: { sv: "Midsommarafton" },
-    };
-    entries.set(key(raw), { day: raw, national: true, regions: new Set() });
+    for (const eve of swedishEves(year)) {
+      entries.set(key(eve), { day: eve, national: true, regions: new Set() });
+    }
   }
 
   for (const fix of FLOATING_FIXES[country] ?? []) {
@@ -197,6 +172,7 @@ export function extractCountryYear(country: string, year: number, regions: strin
     .sort((a, b) => a.day.date.localeCompare(b.day.date) || a.day.name.localeCompare(b.day.name))
     .map((e) => {
       const entry: HolidayEntry = { date: e.day.date, name: e.day.name };
+      if (e.day.type) entry.type = e.day.type;
       if (e.day.local && e.day.local !== e.day.name) entry.local = e.day.local;
       if (Object.keys(e.day.names).length > 0) entry.names = e.day.names;
       const everywhere =

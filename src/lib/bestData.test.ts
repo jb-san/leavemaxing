@@ -38,7 +38,14 @@ describe("best-breaks JSON", () => {
     expect(holidays).toBeTruthy();
     if (!holidays) return;
     const facts = findBridgeFacts(holidays, "SE", null);
-    expect(file).toMatchObject({ country: "SE", year: 2027, region: null, generatedAt: BUILD_DATE });
+    expect(file).toMatchObject({
+      country: "SE",
+      year: 2027,
+      region: null,
+      generatedAt: BUILD_DATE,
+      holidays: 13,
+    });
+    expect(file.publicHolidays).toHaveLength(13);
     expect(file.recommendedPlan).toMatchObject({
       leaveDays: 25,
       daysOff: plan.stats.daysOff,
