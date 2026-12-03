@@ -69,7 +69,9 @@ async function expectConsistentRow(links: Locator): Promise<void> {
     const kind = await link.getAttribute("data-track-kind");
     if (kind === "flights" || kind === "cars") {
       expect(url.host, href).toBe(kind === "flights" ? "c111.travelpayouts.com" : "c10.travelpayouts.com");
-      expect(url.searchParams.get("shmarker"), href).toBe("811075");
+      const placement = await link.getAttribute("data-track-placement");
+      const country = await link.getAttribute("data-track-country");
+      expect(url.searchParams.get("shmarker"), href).toBe(`811075.${placement}_${country?.toLowerCase()}`);
       url = new URL(url.searchParams.get("custom_url") ?? "");
     }
     let from: string | null = null;
@@ -86,7 +88,7 @@ async function expectConsistentRow(links: Locator): Promise<void> {
       from = url.searchParams.get("departure");
       to = url.searchParams.get("return");
     } else if (url.host === "www.economybookings.com") {
-      expect(url.searchParams.get("idpick"), href).toBeTruthy();
+      expect(url.searchParams.get("idpickval") ?? url.searchParams.get("idpick"), href).toBeTruthy();
       continue;
     } else {
       throw new Error(`unexpected partner link ${href}`);
@@ -144,11 +146,11 @@ test("the /se/2027/ plan links each break with its dates, server-rendered", asyn
   await expect(row.locator(TRIP_LINK).first()).toHaveClass(/bg-lime/);
   await expect(row.getByRole("link", { name: "Flights" })).toHaveAttribute(
     "href",
-    `https://c111.travelpayouts.com/click?shmarker=811075&promo_id=3791&source_type=customlink&type=click&custom_url=${encodeURIComponent(KIWI_SE)}`,
+    `https://c111.travelpayouts.com/click?shmarker=811075.row_se&promo_id=3791&source_type=customlink&type=click&custom_url=${encodeURIComponent(KIWI_SE)}`,
   );
   await expect(row.getByRole("link", { name: "Car rental" })).toHaveAttribute(
     "href",
-    /custom_url=https%3A%2F%2Fwww.economybookings.com%2Fen%3Fidpick%3DStockholm$/,
+    /custom_url=https%3A%2F%2Fwww\.economybookings\.com%2Fen%3Fidpickval%3Darn$/,
   );
   await expect(row.getByRole("link", { name: "Things to do" })).toHaveAttribute(
     "href",
@@ -165,6 +167,10 @@ test("the localized Swedish page translates the row", async ({ page }) => {
     breaks.getByText("Partnerlänkar: vi kan få provision, utan extra kostnad för dig."),
   ).toBeVisible();
   await expect(breaks.getByRole("link", { name: "Boende" }).first()).toBeVisible();
+  await expect(breaks.locator(`${TRIP_LINK}[data-track-kind="cars"]`).first()).toHaveAttribute(
+    "href",
+    /custom_url=https%3A%2F%2Fwww\.economybookings\.com%2Fsv%3Fidpickval%3Darn$/,
+  );
   await expect(breaks.getByText(/^Din ledighet på \d+ dagar, /).first()).toBeVisible();
 });
 
@@ -179,7 +185,11 @@ test("the hero reuses the next break's dated flights and records one affiliate c
     .locator("li", { hasText: "Your 11-day break, 31 Dec – 10 Jan" })
     .getByRole("link", { name: "Flights" });
   const hero = page.getByRole("link", { name: "Search flights" });
-  await expect(hero).toHaveAttribute("href", (await flights.getAttribute("href")) ?? "");
+  const rowHref = (await flights.getAttribute("href")) ?? "";
+  await expect(hero).toHaveAttribute(
+    "href",
+    rowHref.replace("shmarker=811075.row_se&", "shmarker=811075.hero_se&"),
+  );
   await expect(hero).toHaveAccessibleDescription("31 Dec – 10 Jan");
   await expectConsistentRow(hero);
   // Keep the test on the site while allowing the delegated analytics listener to see the click.
@@ -241,7 +251,7 @@ test("a country without a configured pickup city gets an open rental search on i
   expect(response.ok()).toBe(true);
   const html = await response.text();
   expect(html).toMatch(
-    /<a href="https:\/\/c10\.travelpayouts\.com\/click\?shmarker=811075[^"]*custom_url=https%3A%2F%2Fwww\.economybookings\.com%2Fen"[^>]*data-track-placement="hero"[^>]*>Find a rental car<\/a>/,
+    /<a href="https:\/\/c10\.travelpayouts\.com\/click\?shmarker=811075\.hero_al&amp;[^"]*custom_url=https%3A%2F%2Fwww\.economybookings\.com%2Fen"[^>]*data-track-placement="hero"[^>]*>Find a rental car<\/a>/,
   );
 
   const nextYear = await request.get("/al/2028/");
@@ -257,7 +267,11 @@ test("the summary updates to the next future break after the original departure"
   const firstRowFlight = page
     .locator(`${TRIP_LINK}[data-track-placement="row"][data-track-kind="flights"]`)
     .first();
-  await expect(hero).toHaveAttribute("href", (await firstRowFlight.getAttribute("href")) ?? "");
+  const rowHref = (await firstRowFlight.getAttribute("href")) ?? "";
+  await expect(hero).toHaveAttribute(
+    "href",
+    rowHref.replace("shmarker=811075.row_se&", "shmarker=811075.hero_se&"),
+  );
   await expect(hero).not.toHaveAttribute("href", new RegExp(encodeURIComponent(KIWI_SE)));
 });
 
