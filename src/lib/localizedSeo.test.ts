@@ -55,7 +55,7 @@ describe("Swiss canton slugs and German region names", () => {
         const line = `/de-ch/brueckentage-${year}/${canton?.legacySlug}/ /de-ch/brueckentage-${year}/${canton?.slug}/ 301`;
         expect(redirects).toContain(line);
         expect(shouldIndexPage(`https://leavemaxxing.com/de-ch/brueckentage-${year}/${copy.slug}/`)).toBe(
-          true,
+          year === 2027,
         );
       }
     }

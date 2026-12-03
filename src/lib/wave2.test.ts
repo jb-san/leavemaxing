@@ -86,7 +86,7 @@ describe("wave 2 locales", () => {
           const regional = `${path}${copy.slug}/`;
           urls.push(regional);
           expect(copy.slug).toMatch(/^[a-z0-9-]+$/);
-          expect(shouldIndexPage(`https://leavemaxxing.com${regional}`)).toBe(true);
+          expect(shouldIndexPage(`https://leavemaxxing.com${regional}`)).toBe(false);
         }
       }
     }
