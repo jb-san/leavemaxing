@@ -220,7 +220,9 @@ for (const item of pages) {
     expect(faq.mainEntity.length).toBeGreaterThanOrEqual(3);
     const visible = page.locator("[data-seasonal-faq]");
     await expect(visible.locator("h3")).toHaveText(faq.mainEntity.map((question) => question.name));
-    await expect(visible.locator("p")).toHaveText(faq.mainEntity.map((question) => question.acceptedAnswer.text));
+    await expect(visible.locator("p")).toHaveText(
+      faq.mainEntity.map((question) => question.acceptedAnswer.text),
+    );
     const webPage = json["@graph"].find((node) => node["@type"] === "WebPage") as { dateModified: string };
     await expect(page.locator("time")).toHaveAttribute("datetime", webPage.dateModified);
     const crumbs = json["@graph"].find((node) => node["@type"] === "BreadcrumbList") as {

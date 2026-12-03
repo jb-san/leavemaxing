@@ -239,7 +239,6 @@ export interface Copy {
   holiday: {
     title: string;
     intro: Plural;
-    eves?: { intro: string; label: string; tip: string };
     regional: string;
     bridgeNote: string;
     table: string;

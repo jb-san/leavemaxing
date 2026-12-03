@@ -267,7 +267,7 @@ export const locales: Record<string, LocaleConfig> = {
         {
           question: "Vad gäller för aftnar i Sverige?",
           answer:
-            "Midsommarafton, julafton och nyårsafton jämställs med söndag enligt 3 a § semesterlagen och räknas aldrig som semesterdagar. Om du är ledig beror på ditt kollektivavtal eller anställningsavtal.",
+            "Midsommarafton, julafton och nyårsafton jämställs med söndag enligt 3 a § semesterlagen. Jobbar du måndag till fredag går det därför aldrig åt en semesterdag för en sådan afton. Ditt kollektivavtal eller anställningsavtal avgör om du är ledig.",
         },
         {
           question: "När bör jag ansöka om semester på klämdagar?",

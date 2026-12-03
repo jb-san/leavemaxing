@@ -42,7 +42,11 @@ export interface FaqItem {
 }
 
 /** The FAQ displayed on a localized planner page, also passed to its structured data. */
-export function localizedPageFaq(locale: LocaleConfig, computed: FaqItem[], nationalYear?: number): FaqItem[] {
+export function localizedPageFaq(
+  locale: LocaleConfig,
+  computed: FaqItem[],
+  nationalYear?: number,
+): FaqItem[] {
   const yearFaq = nationalYear === undefined ? [] : (locale.yearFaq?.[nationalYear] ?? []);
   return [...computed, ...locale.translations.faq, ...yearFaq];
 }
@@ -366,7 +370,7 @@ export function pageJsonLd(input: {
   breadcrumbs?: Array<{ name: string; item: string }>;
   faq?: FaqItem[];
   dateModified?: string;
-}): Record<string, unknown> {
+}) {
   const graph: Record<string, unknown>[] = [
     {
       "@type": "WebPage",

@@ -296,7 +296,10 @@ function PlannerApp(props: PlannerProps) {
             colors: ["#8BD12F", "#FFC83D", "#1A2030", "#7C6CF0"],
           }),
         );
-        push(i18n.text(p.newBest, { n: formatOneDecimal(i18n.locale, result.plan.stats.multiplier) }), "good");
+        push(
+          i18n.text(p.newBest, { n: formatOneDecimal(i18n.locale, result.plan.stats.multiplier) }),
+          "good",
+        );
       }
     }
   }, [result]);
