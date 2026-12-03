@@ -4,6 +4,7 @@ import BridgeTable from "~/components/BridgeTable.astro";
 import HolidayList from "~/components/HolidayList.astro";
 import NlSchoolRegions from "~/components/NlSchoolRegions.astro";
 import StateTable from "~/components/StateTable.astro";
+import Swedish2027 from "~/components/Swedish2027.astro";
 import SwedishMonths from "~/components/SwedishMonths.astro";
 import SeasonalIntro from "~/components/SeasonalIntro.astro";
 import Planner from "~/components/planner/Planner";
@@ -263,6 +264,8 @@ const jsonLd = pageJsonLd({
       {nlSections && <NlSchoolRegions sections={nlSections} />}
 
       {months.length > 0 && <SwedishMonths months={months} year={year} budget={settings.budget} />}
+
+      {locale.code === "sv-SE" && locale.country === "SE" && year === 2027 && <Swedish2027 />}
 
       <!-- Holidays List -->
       <section>

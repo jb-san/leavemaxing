@@ -1,0 +1,70 @@
+---
+import { breaks2027, schoolBreaks2027 } from "~/data/swedish2027";
+---
+
+<section class="card min-w-0 p-5 sm:p-6" aria-labelledby="swedish-2027">
+  <h2 id="swedish-2027" class="text-2xl font-bold">Så får du mest ledighet 2027</h2>
+  <p class="mt-3 text-muted">
+    Bara fem av årets 13 allmänna helgdagar ligger på en vardag, så 2027 är ett snålt år för
+    långhelger. Första maj, nationaldagen, juldagen och annandag jul infaller på helgen och ger
+    inga lagstadgade ersättningsdagar. Fredag 7 maj är årets enda klämdag där en semesterdag
+    räcker för att binda ihop en helgdag med helgen.
+  </p>
+  <p class="mt-3 text-muted">
+    Förslagen utgår från att du jobbar måndag till fredag och är ledig på midsommarafton,
+    julafton och nyårsafton. Kolla vad som gäller enligt ditt avtal innan du väljer datum.
+    Om flera förslag använder samma semesterdagar kan du jämföra dem för att se vilket som passar dig.
+  </p>
+
+  <ul class="mt-2 divide-y divide-line">
+    {breaks2027.map(({ title, note, options, guide }) => (
+      <li class="py-4">
+        <h3 class="text-lg font-bold">{title}</h3>
+        <p class="mt-1 text-sm text-muted">
+          {note}
+          {guide && <>{" "}<a class="font-semibold underline" href={guide.href}>{guide.label}</a>.</>}
+        </p>
+        <ul class="mt-2 space-y-2 text-sm">
+          {options.map(({ take, range, leave, off }) => (
+            <li>
+              <span class="font-bold">{leave} {leave === 1 ? "semesterdag" : "semesterdagar"} → {off} dagar ledigt</span>
+              <span class="block text-muted">Ta semester {take}. Ledig {range}.</span>
+            </li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ul>
+
+  <h3 class="mt-4 text-xl font-bold">Skollov våren 2027</h3>
+  <p class="mt-2 text-sm text-muted">
+    Datumen gäller kommunala grundskolor. Fristående skolor och andra kommuner kan ha andra
+    lovdagar. Följ länken till kommunen eller kolla med din skola innan du ansöker om ledigt.
+  </p>
+  <div class="mt-3 overflow-x-auto" tabindex="0" role="region" aria-label="Skollov i Stockholm, Göteborg och Malmö">
+    <table class="w-full min-w-[480px] text-left text-sm">
+      <thead>
+        <tr class="border-b border-line">
+          <th scope="col" class="pb-2 pr-3 font-semibold">Kommun</th>
+          <th scope="col" class="pb-2 pr-3 font-semibold">Sportlov</th>
+          <th scope="col" class="pb-2 pr-3 font-semibold">Påsklov</th>
+          <th scope="col" class="pb-2 font-semibold">Lovdag vid Kristi himmelsfärd</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-line">
+        {schoolBreaks2027.map(({ city, source, winter, easter, ascension }) => (
+          <tr>
+            <th scope="row" class="py-2 pr-3 font-semibold"><a href={source} rel="noopener" class="underline">{city}</a></th>
+            <td class="py-2 pr-3">{winter}</td>
+            <td class="py-2 pr-3">{easter}</td>
+            <td class="py-2">{ascension}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="mt-3 text-sm text-muted">
+    Planerar du en resa under skollovet? Läs om <a class="font-semibold underline" href="/sv-se/guides/vintersol-sportlov-februari/">vintersol på sportlovet</a>
+    eller se hur du kan <a class="font-semibold underline" href="/sv-se/guides/billiga-flyg-till-klamdagar/">hitta billigare flyg till klämdagar</a>.
+  </p>
+</section>
