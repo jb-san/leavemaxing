@@ -56,8 +56,8 @@ export function calendarLabels(locale: string): CalendarLabels {
   return labels;
 }
 
-function dayFirst(locale: string): boolean {
-  return /^(de|cs|pl|fi|sv|nb|da|nl)/.test(locale);
+function usesOrdinalDay(locale: string): boolean {
+  return /^(de|cs|pl|fi|nb|da|nl)/.test(locale);
 }
 
 export function formatDayMonthLocale(locale: string, day: DayNum): string {
@@ -68,7 +68,7 @@ export function formatDayMonthLocale(locale: string, day: DayNum): string {
   const labels = calendarLabels(locale);
   const p = parts(day);
   const month = labels.monthsShort[p.month - 1];
-  if (dayFirst(locale)) return `${p.day}. ${month}`;
+  if (usesOrdinalDay(locale)) return `${p.day}. ${month}`;
   return `${p.day} ${month}`;
 }
 
@@ -87,10 +87,26 @@ export function formatRangeLocale(locale: string, start: DayNum, end: DayNum): s
   if (start === end) return formatDayMonthLocale(locale, start);
   if (a.month === b.month && a.year === b.year) {
     const month = labels.monthsShort[a.month - 1];
-    if (dayFirst(locale)) return `${a.day}.–${b.day}. ${month}`;
+    if (usesOrdinalDay(locale)) return `${a.day}.–${b.day}. ${month}`;
     return `${a.day}–${b.day} ${month}`;
   }
   return `${formatDayMonthLocale(locale, start)} – ${formatDayMonthLocale(locale, end)}`;
+}
+
+const decimalFormatters = new Map<string, Intl.NumberFormat>();
+
+export function formatOneDecimal(locale: string, value: number): string {
+  if (locale === "en") return value.toFixed(1);
+  let formatter = decimalFormatters.get(locale);
+  if (!formatter) {
+    formatter = new Intl.NumberFormat(locale, {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1,
+      useGrouping: false,
+    });
+    decimalFormatters.set(locale, formatter);
+  }
+  return formatter.format(value);
 }
 
 const rules = new Map<string, Intl.PluralRules>();

@@ -1,5 +1,5 @@
 import { locales, replaceTokens, UKRAINE_MARTIAL_LAW_NOTICE } from "~/data/locales";
-import { formatDayMonthLocale, formatRangeLocale, pluralCategory } from "~/i18n/format";
+import { formatDayMonthLocale, formatOneDecimal, formatRangeLocale, pluralCategory } from "~/i18n/format";
 import { type BridgeCluster, type BridgeFacts, findBridgeFacts } from "./bridgeFacts";
 import { BUILD_DATE, formatBuildDate } from "./buildDate";
 import { fromIso } from "./dates";
@@ -203,7 +203,7 @@ export function seasonalText(input: {
     leave: input.budget,
     total: input.daysOff,
     totalOff: countPhrase(input.uiLocale, input.daysOff, phrases.offPhrase),
-    multiplier: input.multiplier.toFixed(1),
+    multiplier: formatOneDecimal(input.uiLocale, input.multiplier),
   };
   const best = input.facts.best;
   const bestTokens = best

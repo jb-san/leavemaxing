@@ -13,7 +13,7 @@ import { SITE } from "~/data/site";
 import { isNoindexRegionPage } from "~/data/sitemap-config";
 import Base from "~/layouts/Base.astro";
 import { intlLocale } from "~/i18n";
-import { countText, countryName, formatRangeLocale } from "~/i18n/format";
+import { countText, countryName, formatOneDecimal, formatRangeLocale } from "~/i18n/format";
 import type { Plural } from "~/i18n/types";
 import { regionalPageAlternates } from "~/lib/hreflang";
 import { regionCopy } from "~/lib/regionLabels";
@@ -267,7 +267,7 @@ const regionalHolidays = file.holidays.filter(h =>
           {bridgePlans.filter(p => p.budget <= 10).map((bridgePlan) => (
             <div class="border-l-4 border-lime pl-4">
               <div class="flex items-baseline gap-2 mb-2">
-                <span class="text-3xl font-extrabold text-lime-ink">{bridgePlan.multiplier.toFixed(1)}×</span>
+                <span class="text-3xl font-extrabold text-lime-ink">{formatOneDecimal(uiLocale, bridgePlan.multiplier)}×</span>
                 <span class="text-muted">
                   {units(bridgePlan.budget, locale.translations.leaveDays)} → {units(bridgePlan.daysOff, locale.translations.daysOff)}
                 </span>
@@ -358,7 +358,7 @@ const regionalHolidays = file.holidays.filter(h =>
               {top.map((b) => (
                 <li class="flex items-center gap-3">
                   <span class="grid h-11 w-14 shrink-0 place-items-center rounded-2xl bg-lime font-display text-lg font-extrabold text-lime-ink">
-                    {(b.length / b.leave).toFixed(1)}×
+                    {formatOneDecimal(uiLocale, b.length / b.leave)}×
                   </span>
                   <span class="text-sm">
                     <span class="block font-bold">{rangeText(b.start, b.end)}</span>
