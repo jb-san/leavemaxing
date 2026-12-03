@@ -67,8 +67,8 @@ part of the page's first layout and hydration on phones.
 
 The 2027 country, localized and regional plan summaries also feature one booking button with a
 nearby disclosure. It uses the next break that hasn't started, pre-fills its dates for flights, and
-offers a rental car search when flights are unavailable. The rental search pre-fills the pickup
-city when configured and lets the visitor choose dates. This CTA is server-rendered and follows
+offers a rental car search when flights are unavailable. The rental search selects the pickup
+airport when configured and lets the visitor choose dates. This CTA is server-rendered and follows
 the active plan after hydration.
 
 All configuration lives in [`src/lib/affiliate.ts`](../src/lib/affiliate.ts). Its functions are pure and
@@ -91,14 +91,14 @@ plain URLs (the button stays). Flip it to `true` when a program is approved.
 | Button | Partner | Program status (24 Nov 2026) | `enabled` | Tracking |
 | --- | --- | --- | --- | --- |
 | Flights | Kiwi.com | Connected | `true` | Travelpayouts custom link (`c111.travelpayouts.com`) |
-| Flights (alternative) | Aviasales | Connected | `true` | `?marker=811075` on the search URL |
+| Flights (alternative) | Aviasales | Connected | `true` | `marker` on the search URL |
 | Stays | Booking.com | Pending approval | `false` | Plain link |
 | Things to do | GetYourGuide | Locked | `false` | Plain link |
 | Car rental | Economybookings | Connected | `true` | Travelpayouts custom link (`c10.travelpayouts.com`) |
 
 How a link is made affiliate (`affiliateUrl`), for an enabled partner with a non-empty marker:
 
-1. If `PARTNERS[partner].program` is set: `https://tp.media/r?marker=811075&trs=606096&p={program}&u={encodeURIComponent(url)}`.
+1. If `PARTNERS[partner].program` is set, use `https://tp.media/r?marker={marker}&trs=606096&p={program}&u={encodeURIComponent(url)}`.
 2. Otherwise the partner's published format: a Kiwi.com or EconomyBookings custom link, or Aviasales' `marker` parameter.
 3. Otherwise the plain URL.
 
@@ -108,6 +108,15 @@ different number. Confirm each in the dashboard (Links > Create link: the long g
 before filling one in. The EconomyBookings custom link uses the format published by the link tool on
 [Travelpayouts’ EconomyBookings program page](https://www.travelpayouts.com/en/offers/economybookings-affiliate-program/).
 
+### SubIDs
+
+The planner hero uses `hero_<country>`, full and compact rows use `row_<country>`, and guides
+use `guide_<slug>`. The helper lowercases the SubID, replaces runs of characters outside
+`a-z` and `0-9` with a single underscore, trims edge underscores, and limits the result to 64 characters.
+It appends a non-empty result to the account marker, such as `811075.row_se` in `shmarker`
+or `marker`. In Travelpayouts, go to Reports → Performance and group by SubID to compare placements.
+[Travelpayouts SubID documentation](https://support.travelpayouts.com/hc/en-us/articles/203955653).
+
 ### Link formats
 
 Example: Sweden, break 31 Dec 2026 – 10 Jan 2027 (11 days).
@@ -115,10 +124,16 @@ Example: Sweden, break 31 Dec 2026 – 10 Jan 2027 (11 days).
 | Button | Format | Example (SE) |
 | --- | --- | --- |
 | Flights (Kiwi.com) | `https://c111.travelpayouts.com/click?shmarker={marker}&promo_id=3791&source_type=customlink&type=click&custom_url={encoded kiwi url}`, wrapping `https://www.kiwi.com/deep?from={origin}&to=anywhere&departure={first}&return={last}` | `…custom_url=https%3A%2F%2Fwww.kiwi.com%2Fdeep%3Ffrom%3DSTO%26to%3Danywhere%26departure%3D2026-12-31%26return%3D2027-01-10` |
-| Flights (Aviasales) | `https://www.aviasales.com/search/{ORIGIN}{DDMM}{DEST}{DDMM}1?marker={marker}` (1 adult) | `https://www.aviasales.com/search/STO3112BCN10011?marker=811075` |
+| Flights (Aviasales) | `https://www.aviasales.com/search/{ORIGIN}{DDMM}{DEST}{DDMM}1?marker={marker}` (1 adult) | `https://www.aviasales.com/search/STO3112BCN10011?marker=811075.row_se` |
 | Stays (Booking.com) | `https://www.booking.com/searchresults.html?ss={city}&checkin={first}&checkout={checkout}&group_adults=2&no_rooms=1&group_children=0` | `…?ss=Stockholm&checkin=2026-12-31&checkout=2027-01-10&…` |
 | Things to do (GetYourGuide) | `https://www.getyourguide.com/s/?q={city}&date_from={first}&date_to={last}` | `…?q=Stockholm&date_from=2026-12-31&date_to=2027-01-10` |
-| Car rental (Economybookings) | `https://c10.travelpayouts.com/click?shmarker={marker}&promo_id=2018&source_type=customlink&type=click&custom_url={encoded economybookings url}` (no documented date parameters) | `https://www.economybookings.com/en?idpick=Stockholm` |
+| Car rental (EconomyBookings) | `https://c10.travelpayouts.com/click?shmarker={marker}&promo_id=2018&source_type=customlink&type=click&custom_url={encoded economybookings url}` | `https://www.economybookings.com/en?idpickval=arn` |
+
+EconomyBookings uses the planner's UI language. Regional locales map to the base language, including
+`sv-SE` → `sv` and `de-AT` → `de`, with aliases `nb` → `no` and `et` → `ee`. English and
+unsupported languages use `en`. The pickup field uses `idpickval=<lowercase IATA>` for an airport or
+`idpick=<City>` for a city such as Lviv. Visitors choose rental dates on EconomyBookings.
+[EconomyBookings link documentation](https://support.travelpayouts.com/hc/en-us/articles/360007365071-Links-from-Economybookings).
 
 Sources: Travelpayouts help centre articles "Kiwi.com affiliate links" (360010109719), "Aviasales affiliate
 links" (5711895629714) and "Links from Economybookings" (360007365071). The site returns 403 to scripts,
@@ -142,11 +157,12 @@ Only Kiwi.com `/deep` links are credited by Travelpayouts; other Kiwi.com pages 
 
 `DESTINATIONS` maps a country code to:
 
-- `city`: where Stays, Things to do and Car rental search (English name). Usually the capital, sometimes
+- `city`: where Stays and Things to do search, also the Car rental fallback (English name). Usually the capital, sometimes
   the most visited city (ES: Barcelona, PL: Kraków, HR: Split).
 - `air`: IATA city codes `[origin, destination]`. The origin is the capital or main hub (SE: `STO`,
   US: `NYC`); Kiwi.com flies from it to anywhere. The destination is a popular trip from there (SE:
   `BCN`), used by Aviasales. Omit `air` to hide Flights, as for UA (closed airspace).
+- `carAirport`: IATA airport code for Car rental pickup, such as `ARN` for Sweden. Ukraine uses its city.
 
 Regions (for example German states) use their country's entry. Countries not in the map use the
 country's English name for Stays and Things to do, which both partners can search, and get no Flights or

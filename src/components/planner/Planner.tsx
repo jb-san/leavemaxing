@@ -440,7 +440,11 @@ function PlannerApp(props: PlannerProps) {
           range={range}
           today={today}
           country={settings.country}
-          trip={props.showTravelBooking ? featuredTrip(settings.country, result.plan.breaks, today) : null}
+          trip={
+            props.showTravelBooking
+              ? featuredTrip(settings.country, result.plan.breaks, today, i18n.code)
+              : null
+          }
           loading={loading && !loadError}
           onShare={() => {
             track("share_open", usageProps(usage()));

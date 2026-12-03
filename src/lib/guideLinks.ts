@@ -145,13 +145,17 @@ const PARTNER_LINK = /<a href="((?:flights|stays|things):[^"]*)"[^>]*>([\s\S]*?)
  * analytics country for stays and things-to-do links (flights use their origin's country). Links that
  * can no longer be booked on `today` (YYYY-MM-DD, default the build date) become plain text.
  */
-export function renderGuideLinks(html: string, options: { country?: string; today?: string } = {}): string {
+export function renderGuideLinks(
+  html: string,
+  options: { country?: string; today?: string; slug?: string } = {},
+): string {
   const today = fromIso(options.today ?? BUILD_DATE);
+  const subId = options.slug ? `guide_${options.slug}` : undefined;
   return html.replace(PARTNER_LINK, (_match, rawHref: string, text: string) => {
     const parsed = parseGuideHref(rawHref.replaceAll("&amp;", "&"));
     if (!parsed) return _match;
     if (!bookable(parsed, today)) return text;
-    const link = guideLink(parsed.spec);
+    const link = guideLink(parsed.spec, { subId });
     const country =
       parsed.spec.kind === "flights"
         ? (ORIGIN_COUNTRY[parsed.spec.from.toUpperCase()] ?? options.country ?? "")

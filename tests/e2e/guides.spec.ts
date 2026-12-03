@@ -102,7 +102,9 @@ test("guide partner links: Kiwi.com carries the marker, disabled partners stay p
   for (const href of await flights.evaluateAll((links) =>
     links.map((link) => (link as HTMLAnchorElement).href),
   )) {
-    expect(href).toMatch(/^https:\/\/c111\.travelpayouts\.com\/click\?shmarker=811075&promo_id=3791&/);
+    expect(href).toMatch(
+      /^https:\/\/c111\.travelpayouts\.com\/click\?shmarker=811075\.guide_midsummer_2027_sweden&promo_id=3791&/,
+    );
     expect(decodeURIComponent(href)).toContain("https://www.kiwi.com/deep?from=STO");
   }
   const stays = page.locator('a[data-track="affiliate_click"][data-track-partner="booking"]');
