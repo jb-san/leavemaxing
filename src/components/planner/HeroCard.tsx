@@ -1,6 +1,7 @@
 import { Bookmark, CalendarPlus, Share2, TriangleAlert, Users } from "lucide-react";
 import { Mascot, moodFor } from "~/components/Mascot";
 import { useI18n } from "~/i18n/context";
+import { formatOneDecimal } from "~/i18n/format";
 import { translateWarning } from "~/i18n/warnings";
 import type { FeaturedTrip } from "~/lib/affiliate";
 import type { DayNum } from "~/lib/dates";
@@ -172,7 +173,7 @@ export function HeroCard({
 function quip(i18n: ReturnType<typeof useI18n>, multiplier: number, leaveUsed: number): string {
   const p = i18n.m.planner;
   if (leaveUsed === 0) return p.quipNone;
-  const ratio = i18n.text(p.quipRatio, { ratio: multiplier.toFixed(1) });
+  const ratio = i18n.text(p.quipRatio, { ratio: formatOneDecimal(i18n.locale, multiplier) });
   if (multiplier >= 2) return `${ratio} ${p.quipHigh}`;
   if (multiplier >= 1.6) return `${ratio} ${p.quipMid}`;
   return `${ratio} ${p.quipLow}`;

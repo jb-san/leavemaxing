@@ -7,9 +7,10 @@
  * The copy only states what the data says, plus a few fixed legal facts.
  */
 import { NL_REGIONS, NL_SCHOOL_HOLIDAYS, NL_SCHOOL_YEARS, type NlRegion } from "~/data/nlSchoolHolidays";
+import { formatOneDecimal } from "~/i18n/format";
 import { type BridgeCluster, listBridgeClusters } from "./bridgeFacts";
 import { type DayNum, fromIso, parts, toIso, weekdayMon0 } from "./dates";
-import { appliesTo, type HolidayFile, holidayName } from "./holidays";
+import { appliesTo, type HolidayFile, holidayName, isPublicHoliday } from "./holidays";
 import type { Break } from "./planner/types";
 import { regionCopy } from "./regionLabels";
 import type { FaqItem } from "./seasonalSeo";
@@ -156,7 +157,7 @@ function toRow(cluster: BridgeCluster, locale: string, and: string): BridgeRow {
     start: cluster.start,
     end: cluster.end,
     range: dateRange(locale, cluster.start, cluster.end),
-    ratio: (cluster.length / cluster.leave).toFixed(1),
+    ratio: formatOneDecimal(locale, cluster.length / cluster.leave),
     month: parts(days[0] ?? cluster.start).month,
   };
 }
@@ -270,7 +271,8 @@ export function weekendHolidayFaq(
   year: number,
   where: string,
 ): FaqItem {
-  const list = holidaysFor(file, country, region, locale).filter((h) => !h.onWorkday);
+  const publicHolidays = { ...file, holidays: file.holidays.filter(isPublicHoliday) };
+  const list = holidaysFor(publicHolidays, country, region, locale).filter((h) => !h.onWorkday);
   const items = list.map((h) => `${h.name} (${longDate(locale, h.day)})`);
   const and = AND[locale] ?? "and";
   switch (locale) {

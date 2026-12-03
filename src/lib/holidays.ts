@@ -1,7 +1,7 @@
 import { type DayNum, fromIso } from "./dates";
 import type { HolidayDay } from "./planner/types";
 
-/** One country-year of public holidays, as written to `public/data/{cc}/{year}.json`. */
+/** One country-year of holidays and days treated as days off by the planner. */
 export interface HolidayFile {
   country: string;
   year: number;
@@ -11,6 +11,8 @@ export interface HolidayFile {
 export interface HolidayEntry {
   date: string;
   name: string;
+  /** Swedish eve treated as a Sunday for annual leave. Absent for public holidays. */
+  type?: "eve";
   /** Name in the country's own language, when different. */
   local?: string;
   /** Names by date-holidays language code, when different from English. */
@@ -40,6 +42,10 @@ export interface DataMeta {
 export function appliesTo(h: HolidayEntry, region: string | null): boolean {
   if (!region) return h.national !== false;
   return !h.regions || h.regions.includes(region);
+}
+
+export function isPublicHoliday(holiday: HolidayEntry): boolean {
+  return holiday.type !== "eve";
 }
 
 /** date-holidays language codes to try for a UI locale, most specific first. */

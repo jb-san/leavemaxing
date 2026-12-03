@@ -15,7 +15,7 @@ import { formatRange } from "~/lib/dates";
 import { englishCount } from "~/i18n/format";
 import { bridgeLinkLabel, bridgePath, localizedSeasonal, pageJsonLd } from "~/lib/seasonalSeo";
 import { defaultSettings } from "~/lib/settings";
-import { bestDataPath, hasBestData } from "~/lib/bestData";
+import { bestDataPath, defaultLeaveDays, hasBestData } from "~/lib/bestData";
 
 export function getStaticPaths() {
   return countries.flatMap((c) => meta.years.map((year) => ({ params: { cc: c.code.toLowerCase(), year: String(year) } })));
@@ -25,6 +25,7 @@ const code = Astro.params.cc.toUpperCase();
 const year = Number(Astro.params.year);
 const country = countryByCode.get(code)!;
 const settings = defaultSettings(code, year);
+if (code === "SE") settings.budget = defaultLeaveDays(code);
 const { plan } = serverPlan(settings);
 const file = readHolidayFile(code, year)!;
 const { stats } = plan;

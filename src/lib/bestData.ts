@@ -13,7 +13,7 @@ import { SITE } from "~/data/site";
 import { listBridgeClusters } from "./bridgeFacts";
 import { BUILD_DATE } from "./buildDate";
 import { type DayNum, toIso } from "./dates";
-import { appliesTo, type HolidayFile } from "./holidays";
+import { appliesTo, type HolidayFile, isPublicHoliday } from "./holidays";
 import type { Break } from "./planner/types";
 import { DEFAULT_BUDGET, defaultSettings } from "./settings";
 import { offeredYears } from "./years";
@@ -130,7 +130,7 @@ export function bestDataFile(country: string, year: number): BestDataFile {
   const info = countryByCode.get(country);
   const file = readHolidayFile(country, year);
   if (!info || !file) throw new Error(`No holiday data for ${country} ${year}`);
-  const national = file.holidays.filter((h) => appliesTo(h, null));
+  const national = file.holidays.filter((h) => appliesTo(h, null) && isPublicHoliday(h));
   const clusters = listBridgeClusters(file, country, null);
   const leaveDays = defaultLeaveDays(country);
   const { plan } = serverPlan({ ...defaultSettings(country, year), budget: leaveDays });

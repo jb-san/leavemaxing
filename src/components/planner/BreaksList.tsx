@@ -1,6 +1,7 @@
 import { CalendarPlus } from "lucide-react";
 import { countryByCode } from "~/data";
 import { useI18n } from "~/i18n/context";
+import { formatOneDecimal } from "~/i18n/format";
 import { FULL_TRIP_ROWS, type TripKind, type TripLink as TripLinkData, tripLinks } from "~/lib/affiliate";
 import { track, type UsageContext, usageProps } from "~/lib/analytics";
 import type { DayNum } from "~/lib/dates";
@@ -86,7 +87,7 @@ export function BreaksList({ plan, today, usage }: { plan: Plan; today: DayNum; 
                 {b.leave > 0 && (
                   <>
                     <span className="hidden rounded-full bg-card-2 px-2.5 py-1 text-xs font-bold tabular-nums sm:inline">
-                      {(b.length / b.leave).toFixed(1)}×
+                      {formatOneDecimal(i18n.locale, b.length / b.leave)}×
                     </span>
                     <a
                       href={googleCalendarUrl(b, leaveDays)}

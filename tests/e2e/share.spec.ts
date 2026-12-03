@@ -77,8 +77,8 @@ test.describe("shared plan previews", () => {
   test("the share dialog's link unfurls with the card for that plan", async ({ page, request }) => {
     await page.goto("/se/2027/");
     const english = await sharedLink(page, getCopy("en").planner.share);
-    expect(english).toBe("/se/2027/?d=20");
-    expect((await meta(request, english)).image).toBe(`${PAGES}/og/s/se/2027/20.png`);
+    expect(english).toBe("/se/2027/?d=25");
+    expect((await meta(request, english)).image).toBe(`${PAGES}/og/s/se/2027/25.png`);
 
     // A German page shares the German page. (The planner carries the last plan's leave days over.)
     await page.goto("/de-de/brueckentage-2027/");

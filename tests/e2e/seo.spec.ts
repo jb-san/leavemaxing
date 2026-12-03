@@ -207,7 +207,7 @@ test("pages point at their JSON data, which matches the page", async ({ page, re
 });
 
 for (const item of pages) {
-  test(`${item.path} publishes computed FAQ data that matches the page`, async ({ page }) => {
+  test(`${item.path} publishes all visible questions and answers in FAQPage`, async ({ page }) => {
     await page.goto(item.path);
     await expect(page).toHaveTitle(item.title);
     const raw = await page.locator('script[type="application/ld+json"]').textContent();
@@ -218,12 +218,11 @@ for (const item of pages) {
       mainEntity: Array<{ name: string; acceptedAnswer: { text: string } }>;
     };
     expect(faq.mainEntity.length).toBeGreaterThanOrEqual(3);
-    expect(faq.mainEntity.length).toBeLessThanOrEqual(5);
-    const visible = await page.locator("[data-seasonal-faq]").innerText();
-    for (const question of faq.mainEntity) {
-      expect(visible).toContain(question.name);
-      expect(visible).toContain(question.acceptedAnswer.text);
-    }
+    const visible = page.locator("[data-seasonal-faq]");
+    await expect(visible.locator("h3")).toHaveText(faq.mainEntity.map((question) => question.name));
+    await expect(visible.locator("p")).toHaveText(
+      faq.mainEntity.map((question) => question.acceptedAnswer.text),
+    );
     const webPage = json["@graph"].find((node) => node["@type"] === "WebPage") as { dateModified: string };
     await expect(page.locator("time")).toHaveAttribute("datetime", webPage.dateModified);
     const crumbs = json["@graph"].find((node) => node["@type"] === "BreadcrumbList") as {

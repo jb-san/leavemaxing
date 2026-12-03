@@ -2,6 +2,12 @@ import type { Copy, Plural } from "./types";
 
 const p = (one: string, many: string = one): Plural => ({ one, few: many, many });
 
+export const swedenEves = {
+  intro: " and {count} eves treated as Sundays for annual leave",
+  label: "Eve (outside the public holiday calendar)",
+  tip: "Check your collective agreement or employment contract",
+};
+
 /** English copy. Localized catalogs fall back to these strings. */
 export const en: Copy = {
   chrome: {

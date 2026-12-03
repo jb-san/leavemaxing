@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { countries, countryByCode, ogYears } from "~/data";
 import { serverPlan } from "~/data/server";
+import { defaultLeaveDays } from "~/lib/bestData";
 import { leaveYearRange } from "~/lib/dates";
 import { renderOg } from "~/lib/og";
 import { defaultSettings } from "~/lib/settings";
@@ -16,6 +17,7 @@ export const GET: APIRoute = async ({ params }) => {
   const year = Number(params.year);
   const country = countryByCode.get(code);
   const settings = defaultSettings(code, year);
+  if (code === "SE") settings.budget = defaultLeaveDays(code);
   const { plan } = serverPlan(settings);
   const png = await renderOg({
     title: `${country?.name ?? code} ${year}`,

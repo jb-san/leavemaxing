@@ -4,6 +4,7 @@ import BridgeTable from "~/components/BridgeTable.astro";
 import HolidayList from "~/components/HolidayList.astro";
 import NlSchoolRegions from "~/components/NlSchoolRegions.astro";
 import StateTable from "~/components/StateTable.astro";
+import Swedish2027 from "~/components/Swedish2027.astro";
 import SwedishMonths from "~/components/SwedishMonths.astro";
 import SeasonalIntro from "~/components/SeasonalIntro.astro";
 import Planner from "~/components/planner/Planner";
@@ -13,14 +14,14 @@ import { locales, replaceTokens, getLocale, sidebarHeading } from "~/data/locale
 import { SITE } from "~/data/site";
 import Base from "~/layouts/Base.astro";
 import { intlLocale } from "~/i18n";
-import { countText, countryName, formatRangeLocale } from "~/i18n/format";
+import { countText, countryName, formatOneDecimal, formatRangeLocale } from "~/i18n/format";
 import type { Plural } from "~/i18n/types";
 import { localizedPageAlternates, siblingLocaleAlternates } from "~/lib/hreflang";
 import { regionCopy } from "~/lib/regionLabels";
 import { publishedRegionCodes } from "~/lib/regionSets";
 import { defaultSettings } from "~/lib/settings";
 import { calculateBridgePlans } from "~/lib/bridgeDays";
-import { bridgeLinkLabel, localizedSeasonal, pageJsonLd, whereFor } from "~/lib/seasonalSeo";
+import { bridgeLinkLabel, localizedPageFaq, localizedSeasonal, pageJsonLd, whereFor } from "~/lib/seasonalSeo";
 import { toPlanInput, yearsNeeded } from "~/lib/planInput";
 import { plan } from "~/lib/planner/plan";
 import {
@@ -159,7 +160,7 @@ const extraFaq = !landing
   : landing === "nl-NL"
     ? [liberationDayFaq(file, year) ?? weekendHolidayFaq(landing, file, locale.country, null, year, nationalWhere)]
     : [weekendHolidayFaq(landing, file, locale.country, null, year, nationalWhere)];
-const faq = [...seasonal.faq, ...extraFaq];
+const faq = localizedPageFaq(locale, [...seasonal.faq, ...extraFaq], year);
 const states =
   locale.code === "de-DE"
     ? germanStateSummaries(file, country.regions).map((state) => {
@@ -237,7 +238,7 @@ const jsonLd = pageJsonLd({
           {bridgePlans.filter(p => p.budget <= 10).map((bridgePlan) => (
             <div class="border-l-4 border-lime pl-4">
               <div class="flex items-baseline gap-2 mb-2">
-                <span class="text-3xl font-extrabold text-lime-ink">{bridgePlan.multiplier.toFixed(1)}×</span>
+                <span class="text-3xl font-extrabold text-lime-ink">{formatOneDecimal(uiLocale, bridgePlan.multiplier)}×</span>
                 <span class="text-muted">
                   {units(bridgePlan.budget, locale.translations.leaveDays)} → {units(bridgePlan.daysOff, locale.translations.daysOff)}
                 </span>
@@ -264,6 +265,8 @@ const jsonLd = pageJsonLd({
 
       {months.length > 0 && <SwedishMonths months={months} year={year} budget={settings.budget} />}
 
+      {locale.code === "sv-SE" && locale.country === "SE" && year === 2027 && <Swedish2027 />}
+
       <!-- Holidays List -->
       <section>
         <h2 class="text-2xl font-bold mb-4">{replaceTokens(locale.translations.holidaysHeading, { year })}</h2>
@@ -275,14 +278,6 @@ const jsonLd = pageJsonLd({
         <h2 class="text-2xl font-bold mb-4">{locale.translations.faqHeading}</h2>
         <div class="space-y-6" data-seasonal-faq>
           {faq.map((item) => (
-            <div>
-              <h3 class="font-bold text-lg mb-2">{item.question}</h3>
-              <p class="text-muted">{item.answer}</p>
-            </div>
-          ))}
-        </div>
-        <div class="mt-6 space-y-6">
-          {locale.translations.faq.map((item) => (
             <div>
               <h3 class="font-bold text-lg mb-2">{item.question}</h3>
               <p class="text-muted">{item.answer}</p>
@@ -305,7 +300,7 @@ const jsonLd = pageJsonLd({
               {top.map((b) => (
                 <li class="flex items-center gap-3">
                   <span class="grid h-11 w-14 shrink-0 place-items-center rounded-2xl bg-lime font-display text-lg font-extrabold text-lime-ink">
-                    {(b.length / b.leave).toFixed(1)}×
+                    {formatOneDecimal(uiLocale, b.length / b.leave)}×
                   </span>
                   <span class="text-sm">
                     <span class="block font-bold">{rangeText(b.start, b.end)}</span>

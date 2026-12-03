@@ -2,6 +2,12 @@ import type { Copy, Plural } from "../types";
 
 const p = (one: string, many: string = one): Plural => ({ one, few: many, many });
 
+export const swedenEves = {
+  intro: " och {count} aftnar som räknas som söndagar enligt semesterlagen",
+  label: "Afton (ingen röd dag)",
+  tip: "Kolla ditt kollektivavtal eller anställningsavtal",
+};
+
 export const svSE: Copy = {
   chrome: {
     skip: "Hoppa till innehållet",
@@ -235,7 +241,7 @@ export const svSE: Copy = {
   },
   holiday: {
     title: "Helgdagar i {country} {year}",
-    intro: p("{count} nationell helgdag", "{count} nationella helgdagar"),
+    intro: p("{count} allmän helgdag", "{count} allmänna helgdagar"),
     regional: ", plus regionala",
     bridgeNote: "Helgdagar på en tisdag eller torsdag är de bästa klämdagarna.",
     table: "Tabell över helgdagar",
