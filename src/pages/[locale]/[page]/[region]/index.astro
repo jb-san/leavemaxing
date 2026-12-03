@@ -10,6 +10,7 @@ import { readHolidayFile, filesFor, buildToday, serverPlan, plannerProps } from 
 import { publishedRegionCodes } from "~/lib/regionSets";
 import { locales, replaceTokens, getLocale, isRegionalCountry, sidebarHeading } from "~/data/locales";
 import { SITE } from "~/data/site";
+import { isNoindexRegionPage } from "~/data/sitemap-config";
 import Base from "~/layouts/Base.astro";
 import { intlLocale } from "~/i18n";
 import { countText, countryName, formatRangeLocale } from "~/i18n/format";
@@ -220,6 +221,7 @@ const regionalHolidays = file.holidays.filter(h =>
   lang={locale.lang}
   locale={locale.code}
   canonical={canonicalUrl}
+  robots={isNoindexRegionPage(canonicalPath) ? "noindex,follow" : undefined}
   hreflangs={hreflangs}
   jsonLd={jsonLd}
   image={`/og/l/${localeParam}.png`}

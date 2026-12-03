@@ -85,10 +85,20 @@ export function isSeasonalYearUrl(url: string): boolean {
   return SEASONAL_YEAR.test(url);
 }
 
+const REGION_PAGE =
+  /^(?:https?:\/\/[^/?#]+)?\/([a-z]{2}-[a-z]{2})\/[^/?#]+-(\d{4})\/[^/?#]+\/?(?:[?#]|$)/;
+
+export function isNoindexRegionPage(url: string): boolean {
+  const region = REGION_PAGE.exec(url);
+  return region !== null && (region[1] === "es-es" || region[2] === "2028");
+}
+
 /**
  * Determine if a page should be indexed based on URL
  */
 export function shouldIndexPage(url: string): boolean {
+  if (isNoindexRegionPage(url)) return false;
+
   // Localized pages: /xx-yy/<slug>-YYYY/ and /xx-yy/<slug>-YYYY/<region>/.
   // Checked before the country-year rule so these are not treated as /cc/yyyy/.
   const localizedMatch = url.match(/\/[a-z]{2}-[a-z]{2}\/[^/]+-(\d{4})(?:\/|$)/);

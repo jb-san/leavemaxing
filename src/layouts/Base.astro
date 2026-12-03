@@ -14,6 +14,7 @@ interface Props {
   /** Path of the OG image, e.g. /og/de/2027.png */
   image?: string;
   noindex?: boolean;
+  robots?: "noindex,follow";
   jsonLd?: Record<string, unknown>;
   wide?: boolean;
   /** Language code for <html lang=""> */
@@ -39,6 +40,7 @@ const {
   description = SITE.description, 
   image = "/og/default.png", 
   noindex = false, 
+  robots = noindex ? "noindex" : undefined,
   jsonLd, 
   wide = false,
   lang,
@@ -106,7 +108,7 @@ const ogImage = new URL(image, SITE.url).href;
     ))}
     {dataJson && <link rel="alternate" type="application/json" href={dataJson} />}
     {feed && <link rel="alternate" type="application/rss+xml" title={feed.title} href={feed.href} />}
-    {noindex && <meta name="robots" content="noindex" />}
+    {robots && <meta name="robots" content={robots} />}
     <meta name="theme-color" content="#eef3ea" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
